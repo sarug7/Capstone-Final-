@@ -1,0 +1,69 @@
+name: Bug Report
+description: Report a bug in the app, API, or notebook
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as possible.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of the project is affected?
+      options:
+        - Banner Studio App (HTML)
+        - FastAPI Microservice
+        - Jupyter Notebook
+        - CMS Integration (specify below)
+        - Data / NLP Pipeline
+    validations:
+      required: true
+
+  - type: input
+    id: cms
+    attributes:
+      label: CMS (if applicable)
+      placeholder: e.g. Amplience, Contentful, Sanity...
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clear description of what went wrong
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open the app
+        2. Select a product
+        3. Click Generate Banner
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console Output / Error Message
+      description: Paste any browser console errors or Python tracebacks here
+      render: shell
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Environment
+      placeholder: e.g. Chrome 123, Firefox 124, Python 3.11

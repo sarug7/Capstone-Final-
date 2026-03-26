@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Retail eComm Banner Generator Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy:#09101f; --panel:#111827; --panel2:#1a2234; --panel3:#1e293b;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13); --border3:rgba(255,255,255,0.2);
+  --text:#eef2f8; --text2:#7d97b8; --text3:#3d5470;
+  --blue:#2563EB; --teal:#0D9488; --rose:#E11D48; --amber:#D97706;
+  --green:#16A34A; --violet:#7C3AED; --violet-lt:#a78bfa;
+  --gap-blue:#1D4ED8;
+  --r:8px; --r2:12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);font-size:13px}
+
+/* ── TOPBAR ── */
+.topbar{
+  height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;background:var(--panel);border-bottom:1px solid var(--border2);
+  position:relative;z-index:50;flex-shrink:0;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-gap{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;
+  background:var(--gap-blue);color:#fff;padding:1px 9px 0;border-radius:3px;
+}
+.brand-title{font-size:12px;color:var(--text2);letter-spacing:.3px}
+.topbar-nav{display:flex;gap:3px}
+.nav-btn{
+  font-size:12px;font-weight:500;padding:5px 13px;border-radius:6px;
+  border:none;cursor:pointer;color:var(--text2);background:transparent;
+  transition:all .15s;letter-spacing:.2px;font-family:'DM Sans',sans-serif;
+}
+.nav-btn:hover{background:var(--panel2);color:var(--text)}
+.nav-btn.active{background:var(--blue);color:#fff}
+.topbar-right{display:flex;align-items:center;gap:8px}
+
+/* CMS selector */
+.cms-selector-wrap{display:flex;align-items:center;gap:6px}
+.cms-selector-label{font-size:11px;color:var(--text3)}
+.cms-pill{
+  display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;
+  cursor:pointer;border:1px solid var(--border2);font-size:11px;font-weight:500;
+  color:var(--text2);background:transparent;font-family:'DM Sans',sans-serif;
+  transition:all .15s;white-space:nowrap;
+}
+.cms-pill:hover{border-color:var(--border3);color:var(--text)}
+.cms-pill.active{color:#fff;border-color:transparent}
+.cms-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.conn-badge{
+  display:flex;align-items:center;gap:5px;font-size:11px;
+  padding:4px 10px;border-radius:20px;
+}
+.conn-dot{width:6px;height:6px;border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:calc(100vh - 52px)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:260px;min-width:260px;background:var(--panel);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;
+}
+.sb-head{padding:12px 14px 6px}
+.sb-section-label{
+  font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);
+}
+.seg-row{display:flex;gap:3px;flex-wrap:wrap;padding:6px 10px 2px}
+.seg-chip{
+  font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid var(--border2);
+  cursor:pointer;color:var(--text2);background:transparent;font-family:'DM Sans',sans-serif;
+  transition:all .12s;
+}
+.seg-chip:hover{border-color:var(--border3);color:var(--text)}
+.seg-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.sb-filter{padding:6px 14px 8px}
+select{
+  width:100%;background:var(--panel2);border:1px solid var(--border2);color:var(--text);
+  border-radius:var(--r);padding:6px 10px;font-size:12px;
+  font-family:'DM Sans',sans-serif;outline:none;appearance:none;
+}
+select:focus{border-color:var(--blue)}
+select option{background:var(--panel2)}
+
+.product-list{flex:1;overflow-y:auto;padding:6px 6px}
+.product-list::-webkit-scrollbar{width:3px}
+.product-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.pitem{
+  padding:9px 10px;border-radius:7px;cursor:pointer;
+  border:1px solid transparent;transition:all .14s;margin-bottom:3px;
+}
+.pitem:hover{background:var(--panel2);border-color:var(--border)}
+.pitem.sel{background:rgba(37,99,235,.13);border-color:rgba(37,99,235,.35)}
+.pitem-name{font-size:12px;font-weight:500;line-height:1.35;margin-bottom:3px}
+.pitem-tags{display:flex;gap:4px;flex-wrap:wrap}
+.ptag{font-size:9px;padding:2px 6px;border-radius:3px;font-weight:500}
+.ptag-Women{background:rgba(225,29,72,.15);color:#fb7185}
+.ptag-Men{background:rgba(37,99,235,.15);color:#93c5fd}
+.ptag-Kids{background:rgba(13,148,136,.15);color:#2dd4bf}
+.ptag-Teens{background:rgba(124,58,237,.15);color:#c4b5fd}
+.ptag-Baby{background:rgba(217,119,6,.15);color:#fbbf24}
+.ptag-cat{background:rgba(255,255,255,.06);color:var(--text2)}
+
+/* ── MAIN VIEWS ── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.view{display:none;flex:1;overflow:hidden}
+.view.on{display:flex;flex-direction:column}
+
+/* ── STUDIO VIEW ── */
+.studio-grid{display:grid;grid-template-columns:1fr 380px;flex:1;overflow:hidden}
+.studio-l{padding:20px;overflow-y:auto;border-right:1px solid var(--border)}
+.studio-l::-webkit-scrollbar{width:3px}
+.studio-l::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.studio-r{display:flex;flex-direction:column;overflow:hidden}
+
+.sec-label{
+  font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border);
+}
+
+/* Product detail */
+.det-card{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);padding:16px;margin-bottom:18px}
+.det-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;line-height:1.1;margin-bottom:10px}
+.det-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500}
+.badge-seg{background:rgba(37,99,235,.18);color:#93c5fd;border:1px solid rgba(37,99,235,.25)}
+.badge-cat{background:rgba(13,148,136,.18);color:#5eead4;border:1px solid rgba(13,148,136,.25)}
+.badge-tag{background:rgba(124,58,237,.18);color:#c4b5fd;border:1px solid rgba(124,58,237,.25)}
+.badge-occ{background:rgba(217,119,6,.18);color:#fcd34d;border:1px solid rgba(217,119,6,.25)}
+.det-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.det-f-label{font-size:10px;color:var(--text3);margin-bottom:2px}
+.det-f-val{font-size:12px;color:var(--text)}
+
+/* NLP panel */
+.nlp-card{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);padding:16px;margin-bottom:18px}
+.nlp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.nlp-lbl{font-size:11px;color:var(--text2);min-width:120px}
+.nlp-val{font-size:12px;font-weight:500}
+.bar-wrap{flex:1;height:4px;background:var(--panel3);border-radius:2px;margin:0 10px}
+.bar-fill{height:4px;border-radius:2px;transition:width .5s ease}
+.kw-pool{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.kw{font-size:10px;padding:2px 7px;border-radius:3px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text2);font-family:'DM Mono',monospace}
+.kw.hit{background:rgba(13,148,136,.13);border-color:rgba(13,148,136,.35);color:#5eead4}
+
+/* Template grid */
+.tmpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:14px}
+.tbtn{
+  font-size:11px;padding:6px 8px;border-radius:6px;text-align:left;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--border2);color:var(--text2);
+  font-family:'DM Sans',sans-serif;transition:all .13s;
+}
+.tbtn:hover{border-color:var(--border3);color:var(--text)}
+.tbtn.sel{background:rgba(37,99,235,.15);border-color:var(--blue);color:#93c5fd}
+
+/* Banner preview */
+.bp-visual{
+  background:linear-gradient(135deg,#0a1628 0%,#111827 100%);
+  border:1px solid var(--border2);border-radius:var(--r2);
+  padding:24px 20px;min-height:130px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;margin-bottom:12px;
+}
+.bp-eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin-bottom:5px;font-family:'DM Mono',monospace}
+.bp-headline{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1.1;color:#fff;max-width:76%;transition:all .3s}
+.bp-cta{display:none;margin-top:8px;font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;background:var(--blue);color:#fff;padding:3px 10px;border-radius:2px;width:fit-content}
+.bp-ghost{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:72px;color:#fff;opacity:.05;pointer-events:none;line-height:1}
+
+.banner-out{
+  background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:13px;font-size:14px;line-height:1.6;color:var(--text);min-height:60px;outline:none;
+}
+.banner-out.muted{color:var(--text3);font-style:italic;font-size:12px}
+.banner-out[contenteditable=true]{border-color:var(--blue)}
+
+.banner-stats{display:flex;gap:10px;margin-top:8px}
+.bstat{font-size:10px;color:var(--text2)}
+.bstat span{color:var(--text);font-weight:500}
+
+/* ── STUDIO RIGHT (CMS panel) ── */
+.studio-r-inner{flex:1;overflow-y:auto;padding:20px}
+.studio-r-inner::-webkit-scrollbar{width:3px}
+.studio-r-inner::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* CMS card */
+.cms-card{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;margin-bottom:16px}
+.cms-card-head{
+  padding:11px 14px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cms-head-left{display:flex;align-items:center;gap:8px}
+.cms-icon{
+  width:26px;height:26px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-family:'DM Mono',monospace;font-weight:500;color:#fff;flex-shrink:0;
+}
+.cms-name{font-size:12px;font-weight:500}
+.cms-type{font-size:10px;color:var(--text3);margin-top:1px}
+
+.cms-body{padding:14px}
+.cms-field{margin-bottom:10px}
+.cms-fkey{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:3px;letter-spacing:.3px}
+.cms-fval{
+  font-size:11px;color:var(--text);background:var(--panel3);
+  border:1px solid var(--border);border-radius:5px;padding:6px 9px;
+  font-family:'DM Mono',monospace;word-break:break-all;line-height:1.5;
+}
+.cms-fval.hi{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.2);color:var(--violet-lt)}
+
+/* JSON block */
+.json-block{
+  background:var(--panel3);border:1px solid var(--border);border-radius:var(--r);
+  padding:12px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text2);
+  line-height:1.9;overflow-x:auto;margin-bottom:16px;
+}
+.jk{color:var(--violet-lt)} .js{color:#86efac} .jn{color:#fbbf24} .jb{color:#60a5fa}
+
+/* Workflow track */
+.wf-track{
+  display:flex;border:1px solid var(--border2);border-radius:var(--r);
+  overflow:hidden;margin-bottom:14px;
+}
+.wf-step{flex:1;padding:8px 10px;border-right:1px solid var(--border);text-align:center}
+.wf-step:last-child{border-right:none}
+.wf-step.done{background:rgba(22,163,74,.07)}
+.wf-step.act{background:rgba(37,99,235,.1)}
+.wf-n{font-size:9px;color:var(--text3);margin-bottom:2px}
+.wf-lbl{font-size:10px;font-weight:500;color:var(--text2)}
+.wf-step.done .wf-lbl{color:#4ade80}
+.wf-step.act .wf-lbl{color:#60a5fa}
+
+/* Action buttons */
+.btn{
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;
+  padding:7px 14px;border-radius:6px;border:none;cursor:pointer;
+  transition:all .14s;display:inline-flex;align-items:center;gap:5px;
+  letter-spacing:.2px;white-space:nowrap;
+}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:not(:disabled):hover{background:#1d4ed8}
+.btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:not(:disabled):hover{border-color:var(--border3)}
+.btn-cms{color:#fff}
+.btn-sm{padding:5px 10px;font-size:10px}
+.btn-danger{background:rgba(225,29,72,.12);color:#fb7185;border:1px solid rgba(225,29,72,.25)}
+.btn-danger:hover{background:rgba(225,29,72,.2)}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+
+/* Status pills */
+.spill{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500}
+.sp-draft{background:rgba(217,119,6,.14);color:#fbbf24;border:1px solid rgba(217,119,6,.25)}
+.sp-review{background:rgba(37,99,235,.14);color:#93c5fd;border:1px solid rgba(37,99,235,.25)}
+.sp-pub{background:rgba(22,163,74,.14);color:#4ade80;border:1px solid rgba(22,163,74,.25)}
+.sp-err{background:rgba(225,29,72,.14);color:#fb7185;border:1px solid rgba(225,29,72,.25)}
+
+/* ── CMS SETTINGS MODAL DRAWER ── */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;
+  display:none;align-items:center;justify-content:center;
+}
+.drawer-backdrop.open{display:flex}
+.drawer{
+  background:var(--panel);border:1px solid var(--border2);border-radius:var(--r2);
+  width:520px;max-width:calc(100vw - 40px);max-height:calc(100vh - 60px);overflow-y:auto;
+  padding:24px;
+}
+.drawer::-webkit-scrollbar{width:3px}
+.drawer::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.drawer-title{font-size:16px;font-weight:500;margin-bottom:4px}
+.drawer-sub{font-size:12px;color:var(--text2);margin-bottom:20px}
+.field-group{margin-bottom:16px}
+.field-group label{font-size:11px;color:var(--text2);display:block;margin-bottom:5px}
+.field-group input,.field-group select,.field-group textarea{
+  width:100%;background:var(--panel2);border:1px solid var(--border2);color:var(--text);
+  border-radius:var(--r);padding:8px 11px;font-size:12px;font-family:'DM Sans',sans-serif;
+  outline:none;
+}
+.field-group textarea{resize:vertical;min-height:70px;font-family:'DM Mono',monospace;font-size:11px}
+.field-group input:focus,.field-group textarea:focus{border-color:var(--blue)}
+.field-hint{font-size:10px;color:var(--text3);margin-top:4px}
+.adapter-tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.atab{
+  font-size:11px;font-weight:500;padding:5px 12px;border-radius:5px;cursor:pointer;
+  border:none;font-family:'DM Sans',sans-serif;color:var(--text2);background:transparent;
+  transition:all .13s;display:flex;align-items:center;gap:6px;
+}
+.atab:hover{background:var(--panel2)}
+.atab.sel{background:var(--panel2);color:var(--text);border:1px solid var(--border2)}
+.atab-dot{width:7px;height:7px;border-radius:50%}
+.test-result{
+  font-family:'DM Mono',monospace;font-size:11px;line-height:1.7;
+  background:var(--panel2);border:1px solid var(--border);border-radius:var(--r);
+  padding:10px;margin-top:10px;min-height:60px;color:var(--text2);
+}
+
+/* ── DASHBOARD ── */
+.dash-wrap{padding:20px;overflow-y:auto;flex:1}
+.dash-wrap::-webkit-scrollbar{width:3px}
+.dash-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.dash-head{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;margin-bottom:3px}
+.dash-sub{font-size:12px;color:var(--text2);margin-bottom:20px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.kpi{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);padding:14px 16px}
+.kpi-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.kpi-n{font-size:24px;font-weight:300;color:var(--text);line-height:1}
+.kpi-sub{font-size:10px;color:var(--text3);margin-top:3px}
+.pb-wrap{height:3px;background:var(--panel3);border-radius:2px;margin-top:6px}
+.pb{height:3px;border-radius:2px;transition:width .6s ease}
+
+.panel{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;margin-bottom:16px}
+.panel-head{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-head-title{font-size:11px;font-weight:500;color:var(--text2)}
+
+table.ct{width:100%;border-collapse:collapse;font-size:11px}
+.ct th{text-align:left;padding:7px 12px;font-size:9px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.ct td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.ct tr:hover td{background:var(--panel3)}
+.ct tr:last-child td{border-bottom:none}
+
+/* ── PUBLISH QUEUE ── */
+.pq-wrap{padding:20px;overflow-y:auto;flex:1}
+.pq-wrap::-webkit-scrollbar{width:3px}
+.pq-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.qi{
+  background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r2);
+  padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;
+}
+.qi.pub{opacity:.55}
+.qi-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);min-width:20px;padding-top:1px}
+.qi-body{flex:1;min-width:0}
+.qi-product{font-size:12px;font-weight:500;margin-bottom:3px}
+.qi-banner{font-size:11px;color:var(--text2);margin-bottom:7px;line-height:1.5}
+.qi-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qi-actions{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.qi-cms-badge{
+  font-size:10px;padding:2px 7px;border-radius:3px;font-weight:500;
+  display:flex;align-items:center;gap:4px;
+}
+
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:280px;color:var(--text3);gap:6px;font-size:12px}
+.empty-ico{font-size:28px;opacity:.3}
+
+/* ── API LOG ── */
+.api-log{background:var(--panel3);border:1px solid var(--border);border-radius:var(--r);padding:0;overflow:hidden;margin-top:14px}
+.api-log-head{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.api-log-title{font-size:10px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--text3)}
+.api-log-list{max-height:160px;overflow-y:auto}
+.api-log-list::-webkit-scrollbar{width:3px}
+.api-log-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.api-log-row{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:10px}
+.api-log-row:last-child{border-bottom:none}
+.api-log-ok{color:var(--green)}
+.api-log-err{color:var(--rose)}
+.api-log-method{color:var(--amber);min-width:34px}
+.api-log-url{color:var(--text2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-log-status{min-width:30px;text-align:right}
+.api-log-ms{color:var(--text3);min-width:40px;text-align:right}
+.api-log-cms{color:var(--text3);min-width:60px}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:6px;z-index:999}
+.toast{
+  background:var(--panel2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:9px 14px;font-size:11px;color:var(--text);display:flex;align-items:center;gap:8px;
+  min-width:240px;animation:tIn .2s ease;
+}
+.toast.ok{border-left:3px solid var(--green)}
+.toast.info{border-left:3px solid var(--blue)}
+.toast.warn{border-left:3px solid var(--amber)}
+.toast.err{border-left:3px solid var(--rose)}
+@keyframes tIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-gap">Retail</div>
+    <span class="brand-title">e-Comm Banner Studio</span>
+  </div>
+  <div class="topbar-nav">
+    <button class="nav-btn active" onclick="nav('studio',this)">Studio</button>
+    <button class="nav-btn" onclick="nav('dashboard',this)">Dashboard</button>
+    <button class="nav-btn" onclick="nav('publish',this)">Publish Queue <span id="queue-badge" style="display:none;background:var(--rose);color:#fff;border-radius:8px;padding:1px 5px;font-size:9px;margin-left:2px">0</span></button>
+  </div>
+  <div class="topbar-right">
+    <div class="cms-selector-wrap">
+      <span class="cms-selector-label">CMS:</span>
+      <div id="cms-pills"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="openSettings()">⚙ Configure</button>
+    <div class="conn-badge" id="conn-badge">
+      <div class="conn-dot" id="conn-dot"></div>
+      <span id="conn-label">No CMS</span>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-head">
+    <div class="sb-section-label">Products · <span id="prod-ct">23</span></div>
+  </div>
+  <div class="seg-row" id="seg-row"></div>
+  <div class="sb-filter">
+    <select id="cat-filter" onchange="renderList()">
+      <option value="">All Categories</option>
+      <option>Denim</option><option>Tops</option><option>Outerwear</option>
+      <option>Bottoms</option><option>Shoes</option><option>Intimates</option>
+      <option>Accessories</option><option>Kidswear</option>
+    </select>
+  </div>
+  <div class="product-list" id="product-list"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- STUDIO -->
+  <div class="view on" id="view-studio">
+    <div class="studio-grid">
+
+      <!-- LEFT -->
+      <div class="studio-l">
+        <div id="empty-state" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text3);gap:6px">
+          <div style="font-size:28px;opacity:.3">◈</div>
+          <div style="font-size:12px">Select a product to begin</div>
+        </div>
+        <div id="studio-content" style="display:none">
+          <div class="sec-label">Product</div>
+          <div class="det-card" id="det-card"></div>
+
+          <div class="sec-label">NLP Analysis</div>
+          <div class="nlp-card" id="nlp-card"></div>
+
+          <div class="sec-label">Template</div>
+          <div class="tmpl-grid" id="tmpl-grid"></div>
+
+          <div class="sec-label">Banner Preview</div>
+          <div class="bp-visual">
+            <div class="bp-eyebrow" id="bp-eyebrow">Retail — Campaign Banner</div>
+            <div class="bp-headline" id="bp-headline"></div>
+            <div class="bp-cta" id="bp-cta">Shop Now →</div>
+            <div class="bp-ghost" id="bp-ghost">RETAIL</div>
+          </div>
+          <div class="banner-out muted" id="banner-out" contenteditable="false">Click Generate Banner to run the NLG pipeline…</div>
+          <div class="banner-stats" id="banner-stats"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="studio-r">
+        <div class="studio-r-inner">
+          <div class="sec-label">CMS Content Schema</div>
+          <div class="cms-card" id="cms-schema-card">
+            <div class="cms-card-head">
+              <div class="cms-head-left">
+                <div class="cms-icon" id="cms-icon-head">?</div>
+                <div>
+                  <div class="cms-name" id="cms-name-head">No CMS Selected</div>
+                  <div class="cms-type" id="cms-type-head">Configure a CMS to preview schema</div>
+                </div>
+              </div>
+              <span class="spill sp-draft" id="schema-status" style="display:none">Draft</span>
+            </div>
+            <div class="cms-body" id="cms-schema-body">
+              <div style="color:var(--text3);font-size:11px;text-align:center;padding:16px 0">Select a product and generate a banner</div>
+            </div>
+          </div>
+
+          <div class="sec-label">API Payload</div>
+          <div class="json-block" id="json-block"><span style="color:var(--text3)">// Generate a banner to see the payload</span></div>
+
+          <div class="sec-label">Workflow</div>
+          <div class="wf-track" id="wf-track">
+            <div class="wf-step" id="wf1"><div class="wf-n">01</div><div class="wf-lbl">Generate</div></div>
+            <div class="wf-step" id="wf2"><div class="wf-n">02</div><div class="wf-lbl">Review</div></div>
+            <div class="wf-step" id="wf3"><div class="wf-n">03</div><div class="wf-lbl">Push to CMS</div></div>
+            <div class="wf-step" id="wf4"><div class="wf-n">04</div><div class="wf-lbl">Publish</div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-gen" onclick="generateBanner()" disabled>Generate Banner</button>
+            <button class="btn btn-ghost" id="btn-edit" onclick="editBanner()" disabled>Edit</button>
+            <button class="btn btn-cms" id="btn-push" onclick="pushToCMS()" disabled style="background:var(--text3)">Push to CMS ↗</button>
+            <button class="btn btn-ghost btn-sm" onclick="bulkGenPush()" title="Generate + push all 23 products">Bulk Push All</button>
+          </div>
+          <div id="push-result" style="margin-top:8px"></div>
+
+          <div class="api-log" id="api-log-wrap" style="display:none">
+            <div class="api-log-head">
+              <span class="api-log-title">API Request Log</span>
+              <button class="btn btn-ghost btn-sm" onclick="clearAPILog()">Clear</button>
+            </div>
+            <div class="api-log-list" id="api-log-list"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="view" id="view-dashboard">
+    <div class="dash-wrap">
+      <div class="dash-head">Dashboard</div>
+      <div class="dash-sub" id="dash-sub">Ridge R²: 0.7144 · LogReg Acc: 86.5% · 2,000 records · 387 styles</div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-lbl">Products</div><div class="kpi-n">23</div><div class="kpi-sub">Top styles from 2,000 records</div></div>
+        <div class="kpi"><div class="kpi-lbl">Banners Generated</div><div class="kpi-n" id="kpi-gen">0</div><div class="kpi-sub">NLG output</div><div class="pb-wrap"><div class="pb" id="pb-gen" style="width:0%;background:var(--blue)"></div></div></div>
+        <div class="kpi"><div class="kpi-lbl">Pushed to CMS</div><div class="kpi-n" id="kpi-push">0</div><div class="kpi-sub" id="kpi-push-sub">Draft items</div><div class="pb-wrap"><div class="pb" id="pb-push" style="width:0%;background:var(--violet)"></div></div></div>
+        <div class="kpi"><div class="kpi-lbl">Published</div><div class="kpi-n" id="kpi-pub">0</div><div class="kpi-sub">Live</div><div class="pb-wrap"><div class="pb" id="pb-pub" style="width:0%;background:var(--green)"></div></div></div>
+      </div>
+      <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+  <div class="kpi"><div class="kpi-lbl">Ridge R²</div><div class="kpi-n" style="color:var(--teal)">0.7144</div><div class="kpi-sub">Conversion rate model</div></div>
+  <div class="kpi"><div class="kpi-lbl">LogReg Accuracy</div><div class="kpi-n" style="color:var(--green)">86.5%</div><div class="kpi-sub">High/low engagement</div></div>
+  <div class="kpi"><div class="kpi-lbl">Avg CTR</div><div class="kpi-n">17.4%</div><div class="kpi-sub">Click-through rate</div></div>
+  <div class="kpi"><div class="kpi-lbl">Avg Conversion</div><div class="kpi-n">3.75%</div><div class="kpi-sub">From 2,000 records</div></div>
+</div>
+<div class="panel" style="margin-bottom:16px"><div class="panel-head"><span class="panel-head-title">Products by Segment</span></div><div style="padding:14px" id="seg-chart"></div></div>
+      <div class="panel" style="margin-bottom:16px"><div class="panel-head"><span class="panel-head-title">Campaign Category Alignment</span><span style="font-size:10px;color:var(--text3)">NLP keyword relevance</span></div><div style="padding:14px" id="cat-chart"></div></div>
+      <div class="panel"><div class="panel-head"><span class="panel-head-title">Retail Campaigns 2015–2025</span></div><table class="ct" id="camp-table"></table></div>
+    </div>
+  </div>
+
+  <!-- PUBLISH QUEUE -->
+  <div class="view" id="view-publish">
+    <div class="pq-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <div class="dash-head">Publish Queue</div>
+          <div class="dash-sub" id="pq-sub">Review engagement-data banners before pushing to CMS</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="publishAll()">Publish All Draft</button>
+          <button class="btn btn-ghost btn-sm" onclick="exportJSON()">Export JSON ↗</button>
+        </div>
+      </div>
+      <div id="pq-list"></div>
+      <div class="empty" id="pq-empty"><div class="empty-ico">◈</div><div>No items yet — generate and push banners from the Studio.</div></div>
+    </div>
+  </div>
+
+</div><!-- end .main -->
+</div><!-- end .app -->
+
+<!-- SETTINGS DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeSettingsOutside(event)">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-title">CMS Configuration</div>
+    <div class="drawer-sub">Connect and configure your headless CMS adapter. Credentials are stored in memory only.</div>
+
+    <div class="adapter-tabs" id="adapter-tabs"></div>
+
+    <div id="adapter-config-panel"></div>
+
+    <div style="display:flex;gap:8px;margin-top:20px;align-items:center">
+      <button class="btn btn-primary" onclick="saveConfig()">Save & Activate</button>
+      <button class="btn btn-ghost" onclick="testConnection()">Test Connection</button>
+      <button class="btn btn-ghost" style="margin-left:auto" onclick="closeSettings()">Close</button>
+    </div>
+    <div class="test-result" id="test-result" style="display:none"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// ── DATA
+// ═══════════════════════════════════════════════
+const PRODUCTS=[{"id": 1, "seg": "Women", "cat": "Denim", "name": "High-Rise Rock Brushb", "department": "Womens Denim", "price": 45.15, "views": 223927, "clicks": 39239, "purchases": 10118, "conversion_rate": 0.0436, "ctr": 0.1752, "cart_rate": 0.4284, "engagement_score": 0.237, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "denim"}, {"id": 2, "seg": "Women", "cat": "Bottoms", "name": "Girlfriend Chi", "department": "Womens Bottoms", "price": 33.59, "views": 259109, "clicks": 43357, "purchases": 9481, "conversion_rate": 0.038, "ctr": 0.1673, "cart_rate": 0.403, "engagement_score": 0.2228, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "bottoms"}, {"id": 3, "seg": "Women", "cat": "Bottoms", "name": "Skinny Ankle B", "department": "Womens Bottoms", "price": 38.24, "views": 216520, "clicks": 33480, "purchases": 7352, "conversion_rate": 0.0329, "ctr": 0.1546, "cart_rate": 0.4007, "engagement_score": 0.2165, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "bottoms"}, {"id": 4, "seg": "Active", "cat": "Outerwear", "name": "Br Long Sleeve Hood P/O", "department": "Sport", "price": 33.51, "views": 177120, "clicks": 30070, "purchases": 7339, "conversion_rate": 0.039, "ctr": 0.1698, "cart_rate": 0.42, "engagement_score": 0.2306, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "outerwear"}, {"id": 5, "seg": "Women", "cat": "Shoes", "name": "Easy Fur Slide", "department": "Womens Shoes", "price": 19.0, "views": 167045, "clicks": 30638, "purchases": 6993, "conversion_rate": 0.041, "ctr": 0.1834, "cart_rate": 0.4154, "engagement_score": 0.2335, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "shoes"}, {"id": 6, "seg": "Other", "cat": "Bottoms", "name": "R High-Rise Short Sleeve Boot", "department": "Large Size Bottoms", "price": 12.48, "views": 187348, "clicks": 34705, "purchases": 6993, "conversion_rate": 0.0384, "ctr": 0.1852, "cart_rate": 0.3772, "engagement_score": 0.218, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "bottoms"}, {"id": 7, "seg": "Women", "cat": "Denim", "name": "High-Rise Rockstar Co", "department": "Womens Denim", "price": 33.54, "views": 125869, "clicks": 23657, "purchases": 5571, "conversion_rate": 0.0437, "ctr": 0.1879, "cart_rate": 0.4114, "engagement_score": 0.234, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "denim"}, {"id": 8, "seg": "Men", "cat": "Other", "name": "Short Sleeve Aug Val Gr", "department": "Boys Knts/Sweaters", "price": 13.35, "views": 120116, "clicks": 21014, "purchases": 4713, "conversion_rate": 0.0391, "ctr": 0.1749, "cart_rate": 0.4152, "engagement_score": 0.2303, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "other"}, {"id": 9, "seg": "Men", "cat": "Outerwear", "name": "Core Jogger -", "department": "Mens Active", "price": 47.5, "views": 136628, "clicks": 21790, "purchases": 4657, "conversion_rate": 0.0342, "ctr": 0.1595, "cart_rate": 0.389, "engagement_score": 0.2137, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "outerwear"}, {"id": 10, "seg": "Men", "cat": "Other", "name": "Core Mesh Shor", "department": "Mens Fit", "price": 17.18, "views": 117340, "clicks": 20312, "purchases": 4648, "conversion_rate": 0.0421, "ctr": 0.1731, "cart_rate": 0.4101, "engagement_score": 0.2286, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "other"}, {"id": 11, "seg": "Women", "cat": "Intimates", "name": "Flannel Pant", "department": "Womens Intimates", "price": 15.51, "views": 120853, "clicks": 19894, "purchases": 4236, "conversion_rate": 0.0358, "ctr": 0.1646, "cart_rate": 0.3736, "engagement_score": 0.2096, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "intimates"}, {"id": 12, "seg": "Men", "cat": "Intimates", "name": "Hol 17 Printed", "department": "Mens Underwear", "price": 8.15, "views": 99569, "clicks": 17980, "purchases": 4026, "conversion_rate": 0.0439, "ctr": 0.1806, "cart_rate": 0.3781, "engagement_score": 0.2186, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "intimates"}, {"id": 13, "seg": "Women", "cat": "Denim", "name": "Ehr Flare Velv", "department": "Womens Denim", "price": 111.75, "views": 105995, "clicks": 18330, "purchases": 4000, "conversion_rate": 0.0359, "ctr": 0.1729, "cart_rate": 0.3825, "engagement_score": 0.2156, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "denim"}, {"id": 14, "seg": "Women", "cat": "Accessories", "name": "Hol Novelty C", "department": "Womens Accessories", "price": 4.81, "views": 99799, "clicks": 17576, "purchases": 3813, "conversion_rate": 0.0447, "ctr": 0.1761, "cart_rate": 0.4066, "engagement_score": 0.2289, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "accessories"}, {"id": 15, "seg": "Women", "cat": "Intimates", "name": "Fav Tshirt", "department": "Womens Bras", "price": 24.33, "views": 89341, "clicks": 18468, "purchases": 3624, "conversion_rate": 0.0406, "ctr": 0.2067, "cart_rate": 0.4069, "engagement_score": 0.2369, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "intimates"}, {"id": 16, "seg": "Women", "cat": "Intimates", "name": "Flannel Short", "department": "Womens Intimates", "price": 10.62, "views": 95815, "clicks": 15507, "purchases": 3524, "conversion_rate": 0.0368, "ctr": 0.1618, "cart_rate": 0.4067, "engagement_score": 0.2223, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "intimates"}, {"id": 17, "seg": "Women", "cat": "Intimates", "name": "Lrstrctnbikini", "department": "Womens Intimates", "price": 7.12, "views": 99039, "clicks": 14788, "purchases": 3492, "conversion_rate": 0.0348, "ctr": 0.1493, "cart_rate": 0.4592, "engagement_score": 0.2389, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "intimates"}, {"id": 18, "seg": "Men", "cat": "Kidswear", "name": "Tb Ptf Grt", "department": "Toddler Boys", "price": 5.29, "views": 95205, "clicks": 19175, "purchases": 3305, "conversion_rate": 0.0355, "ctr": 0.2014, "cart_rate": 0.3779, "engagement_score": 0.2222, "engagement_tier": "Mid", "tag": "Core Bestseller", "fit": "", "occ": "kidswear"}, {"id": 19, "seg": "Men", "cat": "Tops", "name": "Gap Original A", "department": "Mens Knits", "price": 17.13, "views": 98920, "clicks": 15109, "purchases": 3237, "conversion_rate": 0.0381, "ctr": 0.1527, "cart_rate": 0.3779, "engagement_score": 0.2084, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "tops"}, {"id": 20, "seg": "Active", "cat": "Outerwear", "name": "Gsprint Short", "department": "Sport", "price": 29.97, "views": 72843, "clicks": 14177, "purchases": 3235, "conversion_rate": 0.0408, "ctr": 0.1946, "cart_rate": 0.4713, "engagement_score": 0.2591, "engagement_tier": "Mid", "tag": "Trending", "fit": "", "occ": "outerwear"}, {"id": 21, "seg": "Kids", "cat": "Kidswear", "name": "Nb Garter Swtr", "department": "Baby Essentials", "price": 7.13, "views": 58305, "clicks": 11204, "purchases": 3119, "conversion_rate": 0.0485, "ctr": 0.1922, "cart_rate": 0.4559, "engagement_score": 0.2546, "engagement_tier": "High", "tag": "Top Performer", "fit": "", "occ": "kidswear"}, {"id": 22, "seg": "Men", "cat": "Tops", "name": "Long Sleeve Pop Ho20 Un", "department": "Mens Woven Tops", "price": 33.56, "views": 65395, "clicks": 13167, "purchases": 2987, "conversion_rate": 0.0454, "ctr": 0.2013, "cart_rate": 0.416, "engagement_score": 0.2404, "engagement_tier": "High", "tag": "Top Performer", "fit": "", "occ": "tops"}, {"id": 23, "seg": "Women", "cat": "Shoes", "name": "Pull On Rain B", "department": "Womens Shoes", "price": 76.1, "views": 64227, "clicks": 13215, "purchases": 2939, "conversion_rate": 0.0432, "ctr": 0.2058, "cart_rate": 0.4542, "engagement_score": 0.2564, "engagement_tier": "High", "tag": "High Engagement", "fit": "", "occ": "shoes"}];
+const CAMPAIGNS=[
+  {name:'Dress Normal',year:2015,type:'Brand reposition',theme:'Normcore / individuality',cats:'Basics, denim, tees'},
+  {name:'Meet Me in the Gap',year:2016,type:'Holiday campaign',theme:'Optimism, unity',cats:'Holiday, winter apparel'},
+  {name:'Back to Blue',year:2017,type:'Denim campaign',theme:'Denim heritage revival',cats:'Jeans, denim jackets'},
+  {name:'Logo Remix',year:2018,type:'Limited drops',theme:'Streetwear influence',cats:'Logo hoodies, tees'},
+  {name:'Individuals of Style',year:2019,type:'Inclusive storytelling',theme:'Personal style, diversity',cats:'Denim, basics'},
+  {name:'Generation Good',year:2020,type:'Sustainability',theme:'Responsible sourcing',cats:'Organic cotton, eco basics'},
+  {name:'YZY Gap Launch',year:2021,type:'Collab drop',theme:'Minimalism, cultural hype',cats:'Hoodies, outerwear'},
+  {name:'Love by Gap',year:2022,type:'Inclusive marketing',theme:'Belonging, love',cats:'Logo tees, sweatshirts'},
+  {name:'Get Loose',year:2023,type:'Denim trend',theme:'Relaxed fits, 90s nostalgia',cats:'Baggy jeans'},
+  {name:'Better in Denim',year:2024,type:'Seasonal',theme:'Denim versatility',cats:'All denim styles'},
+  {name:'Store for Good',year:2025,type:'Sustainability refresh',theme:'Circular fashion',cats:'Recycled, organic'},
+];
+const TEMPLATES={
+  'Top Performer':   "Our #1 {product} — {cvr}% conversion rate. Customers can't stop buying. Shop now.",
+  'High Engagement': 'Discover {product}. With {views} views and {cart}% add-to-cart rate — this {cat} is proving itself. Shop now.',
+  'Trending':        'The {product} is trending right now. {purchases} purchases and a {ctr}% click-through. Elevate your {occ} look today.',
+  'Core Bestseller': 'A proven favourite. {product} — {purchases} purchases and counting. Shop the {cat} essential.',
+  'Value Pick':      'Great value meets great style. The {product} — trusted by shoppers at ${price}.',
+  'Seasonal Pick':   "This season's must-have: {product}. Perfect for {occ}. Free shipping on $50+.",
+  'Popular':         'A crowd favourite. The {product} — built for everyday life.',
+  'Top Rated':       'Customer-loved {product}. Rated top in {cat}. Free shipping on $50+.',
+  'Core Classic':    'The {product}: built to last, made to move. Shop our essentials.',
+};
+const KW_CATS={"basics": ["girlfriend", "fur", "slide", "easy", "solid", "novelty", "hol", "hat", "sftspn", "shor", "original", "scarf"], "denim": ["rock", "brushb", "strght", "rockstar", "olx", "ehr", "velv", "flare", "aline", "vel", "mini", "jegging"], "intimates": ["pant", "poplin", "knit", "printed", "hol", "tshirt", "sleep", "lrschipster", "lrstrctnbikini", "flanne", "fav", "flannel"], "kidswear": ["ptf", "garter", "flc", "val", "aug", "grt", "tnc", "swtr", "mock", "prt", "popover", "rgln"], "outerwear": ["gsprint", "hood", "core", "shrt", "mesh", "jogger", "bik", "strappy", "short", "long", "tank", "basic"]};
+const POS_WORDS=["fav", "core", "black", "plaid", "rag", "trainer", "standard", "val", "skin", "garter", "zip", "trapper", "eoe", "cozy", "ankle", "hat", "crew", "drs", "fashion", "wool", "woven", "seasonal", "midwei", "vday", "uni", "jogge", "jog", "slch", "summer", "dno"];
+const NEG_WORDS=["belt", "lnd", "bootsock", "cable", "hrt", "scarf", "mel", "olx", "relaxed", "holiday", "jkt", "fltr", "pkt", "raglan", "camo"];
+
+// ═══════════════════════════════════════════════
+// ── CMS ADAPTER REGISTRY
+// ═══════════════════════════════════════════════
+// ── API REQUEST LOG ──────────────────────────────────────────────────────────
+const API_LOG = [];
+function logRequest(cms, method, url, status, ms, ok) {
+  API_LOG.unshift({ ts: new Date().toISOString(), cms, method, url, status, ms, ok });
+  if (API_LOG.length > 50) API_LOG.pop();
+  if (document.getElementById('api-log-list')) renderAPILog();
+}
+
+// ── SHARED HELPERS ───────────────────────────────────────────────────────────
+function engagementFields(p) {
+  return {
+    engagementTier:    p.engagement_tier,
+    engagementScore:   p.engagement_score,
+    conversionRate:    p.conversion_rate,
+    clickThroughRate:  p.ctr,
+    addToCartRate:     p.cart_rate,
+    totalViews:        p.views,
+    totalPurchases:    p.purchases,
+    avgPrice:          p.price,
+    department:        p.department,
+  };
+}
+function parseExtraHeaders(s) {
+  try { return s ? JSON.parse(s) : {}; } catch { return {}; }
+}
+async function cmsReq(method, url, headers, body, cmsLabel) {
+  const t0 = Date.now();
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type':'application/json', ...headers },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const ms = Date.now() - t0;
+    const ok = res.ok;
+    logRequest(cmsLabel, method, url, res.status, ms, ok);
+    if (!ok) {
+      const txt = await res.text().catch(()=>'');
+      throw new Error(`HTTP ${res.status}: ${txt.slice(0,120)}`);
+    }
+    return res.json().catch(()=>({}));
+  } catch(e) {
+    logRequest(cmsLabel, method, url, 'ERR', Date.now()-t0, false);
+    throw e;
+  }
+}
+
+const CMS_ADAPTERS = {
+
+  // ── AMPLIENCE ──────────────────────────────────────────────────────────────
+  amplience: {
+    id:'amplience', label:'Amplience', abbr:'A',
+    color:'#7C3AED', lightColor:'#c4b5fd',
+    contentTypeLabel:'Dynamic Content API v2',
+    apiBase:'https://api.amplience.net/v2/content',
+    authBase:'https://auth.adis.ws',
+    docsUrl:'https://amplience.com/developers/docs/api/',
+    defaultConfig:{ hubId:'', clientId:'', clientSecret:'', contentTypeUri:'https://your-store.com/schemas/ai-product-banner.json' },
+    configFields:[
+      {key:'hubId',label:'Hub ID',placeholder:'your-hub-id',hint:'Amplience Settings → Hub Details → Hub ID'},
+      {key:'clientId',label:'OAuth Client ID',placeholder:'your-client-id',hint:'Settings → API Keys → Client ID'},
+      {key:'clientSecret',label:'OAuth Client Secret',placeholder:'••••••••',type:'password',hint:'Settings → API Keys → Client Secret'},
+      {key:'contentTypeUri',label:'Content Type URI',placeholder:'https://your-store.com/schemas/ai-product-banner.json',hint:'URI of your ai-product-banner content type in the hub'},
+    ],
+    async _getToken() {
+      // POST /oauth/token with client_credentials grant
+      const res = await fetch(`${this.authBase}/oauth/token`, {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:`grant_type=client_credentials&client_id=${encodeURIComponent(this.cfg.clientId)}&client_secret=${encodeURIComponent(this.cfg.clientSecret)}`,
+      });
+      if (!res.ok) throw new Error(`Auth failed: HTTP ${res.status}`);
+      const data = await res.json();
+      return data.access_token;
+    },
+    buildPayload(p, banner, nlp) {
+      const id = `retail-banner-${String(p.id).padStart(4,'0')}`;
+      return {
+        _meta:{ contentTypeUri: this.cfg.contentTypeUri||'https://your-store.com/schemas/ai-product-banner.json', deliveryId: id },
+        bannerText: banner,
+        productName: p.name, segment: p.seg, category: p.cat,
+        recommendationTag: nlp.template, campaignCategory: nlp.topCat,
+        nlpRelevanceScore: nlp.relevance, sentimentScore: nlp.sentiment,
+        hasCTA: nlp.hasCTA, wordCount: nlp.wordCount,
+        ...engagementFields(p),
+        status:'draft', createdAt: new Date().toISOString(),
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      const id=`retail-banner-${String(p.id).padStart(4,'0')}`;
+      return [
+        {key:'_meta.contentTypeUri', val: this.cfg.contentTypeUri||'https://your-store.com/schemas/...'},
+        {key:'_meta.deliveryId', val: id},
+        {key:'bannerText', val: banner||'—', hi:true},
+        {key:'productName · segment', val:`${p.name} · ${p.seg}`},
+        {key:'campaignCategory (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'conversionRate · engTier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'sentimentScore · hasCTA', val:`${nlp.sentiment} · ${banner?String(nlp.hasCTA):'—'}`},
+        {key:'hubId', val: this.cfg.hubId||'(not configured)'},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.hubId) throw new Error('Hub ID is required');
+      if (!this.cfg.clientId || !this.cfg.clientSecret) throw new Error('OAuth Client ID and Secret are required');
+      const token = await this._getToken();
+      // POST /v2/content/hubs/{hubId}/content-items
+      const url = `${this.apiBase}/hubs/${this.cfg.hubId}/content-items`;
+      const data = await cmsReq('POST', url, { Authorization:`Bearer ${token}` }, payload, this.label);
+      const id = data.id || payload._meta.deliveryId;
+      return { id, status:'draft', url:`https://content.amplience.net/item/${id}` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.hubId || !this.cfg.clientId) throw new Error('Configure credentials first');
+      const token = await this._getToken();
+      // PUT /v2/content/content-items/{id}/publish
+      const url = `${this.apiBase}/content-items/${contentId}/publish`;
+      await cmsReq('PUT', url, { Authorization:`Bearer ${token}` }, {}, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.hubId) return { ok:false, msg:'Hub ID is required.' };
+      if (!this.cfg.clientId || !this.cfg.clientSecret) return { ok:false, msg:'Client ID and Secret are required.' };
+      try {
+        const token = await this._getToken();
+        const url = `${this.apiBase}/hubs/${this.cfg.hubId}`;
+        await cmsReq('GET', url, { Authorization:`Bearer ${token}` }, null, this.label);
+        return { ok:true, msg:`✓ Authenticated to Amplience hub "${this.cfg.hubId}"\nContent Type URI: ${this.cfg.contentTypeUri||'(not set)'}\nAPI: ${this.apiBase}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── CONTENTFUL ────────────────────────────────────────────────────────────
+  contentful: {
+    id:'contentful', label:'Contentful', abbr:'Cf',
+    color:'#2563EB', lightColor:'#93c5fd',
+    contentTypeLabel:'Content Management API v1',
+    apiBase:'https://api.contentful.com',
+    docsUrl:'https://www.contentful.com/developers/docs/references/content-management-api/',
+    defaultConfig:{ spaceId:'', environmentId:'master', accessToken:'', contentTypeId:'aiProductBanner', locale:'en-US' },
+    configFields:[
+      {key:'spaceId',label:'Space ID',placeholder:'abc123xyz',hint:'Contentful Settings → Space → Space ID'},
+      {key:'environmentId',label:'Environment ID',placeholder:'master',hint:'Usually "master"'},
+      {key:'accessToken',label:'Management API Token',placeholder:'CFPAT-xxxx',type:'password',hint:'Settings → API Keys → Content Management Tokens'},
+      {key:'contentTypeId',label:'Content Type ID',placeholder:'aiProductBanner',hint:'The ID of your banner content type'},
+      {key:'locale',label:'Locale',placeholder:'en-US',hint:'Default locale for field values'},
+    ],
+    buildPayload(p, banner, nlp) {
+      const loc = this.cfg.locale||'en-US';
+      const f = v => ({ [loc]: v });
+      return {
+        sys:{ contentType:{ sys:{ id: this.cfg.contentTypeId||'aiProductBanner' } } },
+        fields:{
+          bannerText:f(banner), productName:f(p.name), segment:f(p.seg), category:f(p.cat),
+          recommendationTag:f(nlp.template), campaignCategory:f(nlp.topCat),
+          nlpRelevanceScore:f(nlp.relevance), sentimentScore:f(nlp.sentiment),
+          hasCTA:f(nlp.hasCTA), wordCount:f(nlp.wordCount),
+          engagementTier:f(p.engagement_tier), conversionRate:f(p.conversion_rate),
+          clickThroughRate:f(p.ctr), addToCartRate:f(p.cart_rate),
+          totalViews:f(p.views), totalPurchases:f(p.purchases), department:f(p.department),
+        },
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      const loc = this.cfg.locale||'en-US';
+      return [
+        {key:'sys.contentType.sys.id', val: this.cfg.contentTypeId||'aiProductBanner'},
+        {key:`fields.bannerText[${loc}]`, val: banner||'—', hi:true},
+        {key:`fields.productName[${loc}]`, val: p.name},
+        {key:'fields.segment · category', val:`${p.seg} · ${p.cat}`},
+        {key:'fields.campaignCategory (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'fields.conversionRate · engTier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'spaceId · environment', val:`${this.cfg.spaceId||'(not set)'} · ${this.cfg.environmentId||'master'}`},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.spaceId || !this.cfg.accessToken) throw new Error('Space ID and Access Token are required');
+      const env = this.cfg.environmentId||'master';
+      // POST /spaces/{spaceId}/environments/{env}/entries
+      const url = `${this.apiBase}/spaces/${this.cfg.spaceId}/environments/${env}/entries`;
+      const data = await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.accessToken}`, 'X-Contentful-Content-Type': this.cfg.contentTypeId||'aiProductBanner' },
+        payload, this.label);
+      const id = data.sys?.id || `entry-${Date.now()}`;
+      return { id, status:'draft', url:`https://app.contentful.com/spaces/${this.cfg.spaceId}/environments/${env}/entries/${id}` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.spaceId || !this.cfg.accessToken) throw new Error('Configure credentials first');
+      const env = this.cfg.environmentId||'master';
+      // PUT /spaces/{spaceId}/environments/{env}/entries/{id}/published
+      const url = `${this.apiBase}/spaces/${this.cfg.spaceId}/environments/${env}/entries/${contentId}/published`;
+      await cmsReq('PUT', url, { Authorization:`Bearer ${this.cfg.accessToken}`, 'X-Contentful-Version':'1' }, null, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.spaceId) return { ok:false, msg:'Space ID is required.' };
+      if (!this.cfg.accessToken) return { ok:false, msg:'Management API Token is required.' };
+      try {
+        const url = `${this.apiBase}/spaces/${this.cfg.spaceId}`;
+        const data = await cmsReq('GET', url, { Authorization:`Bearer ${this.cfg.accessToken}` }, null, this.label);
+        return { ok:true, msg:`✓ Connected to Contentful space "${data.name||this.cfg.spaceId}"\nEnvironment: ${this.cfg.environmentId||'master'}\nContent Type: ${this.cfg.contentTypeId||'aiProductBanner'}\nLocale: ${this.cfg.locale||'en-US'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── SANITY ────────────────────────────────────────────────────────────────
+  sanity: {
+    id:'sanity', label:'Sanity', abbr:'S',
+    color:'#E11D48', lightColor:'#fda4af',
+    contentTypeLabel:'Content Lake — Mutations API',
+    apiBase:'https://api.sanity.io',
+    docsUrl:'https://www.sanity.io/docs/http-api',
+    defaultConfig:{ projectId:'', dataset:'production', apiVersion:'2021-06-07', token:'', schemaType:'aiProductBanner' },
+    configFields:[
+      {key:'projectId',label:'Project ID',placeholder:'abc123',hint:'sanity.io/manage → your project → Project ID'},
+      {key:'dataset',label:'Dataset',placeholder:'production',hint:'Usually "production"'},
+      {key:'apiVersion',label:'API Version',placeholder:'2021-06-07',hint:'Date-based API version, e.g. 2021-06-07'},
+      {key:'token',label:'Write Token',placeholder:'sk...',type:'password',hint:'Manage → API → Tokens → Add Token (Editor role)'},
+      {key:'schemaType',label:'Schema Type',placeholder:'aiProductBanner',hint:'The _type name in your Sanity schema'},
+    ],
+    buildPayload(p, banner, nlp) {
+      const id = `retail-banner-${String(p.id).padStart(4,'0')}`;
+      return {
+        _id: id, _type: this.cfg.schemaType||'aiProductBanner',
+        bannerText: banner, productName: p.name, segment: p.seg, category: p.cat,
+        recommendationTag: nlp.template, campaignCategory: nlp.topCat,
+        nlpRelevanceScore: nlp.relevance, sentimentScore: nlp.sentiment,
+        hasCTA: nlp.hasCTA, wordCount: nlp.wordCount,
+        ...engagementFields(p), _createdAt: new Date().toISOString(),
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      const id=`retail-banner-${String(p.id).padStart(4,'0')}`;
+      return [
+        {key:'_id · _type', val:`${id} · ${this.cfg.schemaType||'aiProductBanner'}`},
+        {key:'bannerText', val: banner||'—', hi:true},
+        {key:'productName · segment', val:`${p.name} · ${p.seg}`},
+        {key:'campaignCategory (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'conversionRate · engTier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'sentimentScore · hasCTA', val:`${nlp.sentiment} · ${banner?String(nlp.hasCTA):'—'}`},
+        {key:'projectId · dataset', val:`${this.cfg.projectId||'(not set)'} · ${this.cfg.dataset||'production'}`},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.projectId || !this.cfg.token) throw new Error('Project ID and Write Token are required');
+      const v = this.cfg.apiVersion||'2021-06-07';
+      // POST /v{apiVersion}/data/mutate/{dataset} with createOrReplace mutation
+      const url = `${this.apiBase}/v${v}/data/mutate/${this.cfg.dataset||'production'}`;
+      await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.token}` },
+        { mutations:[{ createOrReplace: payload }] }, this.label);
+      return { id: payload._id, status:'draft', url:`https://${this.cfg.projectId}.sanity.studio/desk/${this.cfg.schemaType||'aiProductBanner'};${payload._id}` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.projectId || !this.cfg.token) throw new Error('Configure credentials first');
+      const v = this.cfg.apiVersion||'2021-06-07';
+      // Sanity uses the same mutate endpoint — patch to set publishedAt
+      const url = `${this.apiBase}/v${v}/data/mutate/${this.cfg.dataset||'production'}`;
+      await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.token}` },
+        { mutations:[{ patch:{ id:contentId, set:{ publishedAt: new Date().toISOString() } } }] }, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.projectId) return { ok:false, msg:'Project ID is required.' };
+      if (!this.cfg.token) return { ok:false, msg:'Write Token is required.' };
+      try {
+        const v = this.cfg.apiVersion||'2021-06-07';
+        const url = `${this.apiBase}/v${v}/data/query/${this.cfg.dataset||'production'}?query=*[_type=="${this.cfg.schemaType||'aiProductBanner'}"][0..0]`;
+        await cmsReq('GET', url, { Authorization:`Bearer ${this.cfg.token}` }, null, this.label);
+        return { ok:true, msg:`✓ Connected to Sanity project "${this.cfg.projectId}"\nDataset: ${this.cfg.dataset||'production'} · API Version: ${v}\nSchema type: ${this.cfg.schemaType||'aiProductBanner'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── STORYBLOK ─────────────────────────────────────────────────────────────
+  storyblok: {
+    id:'storyblok', label:'Storyblok', abbr:'Sb',
+    color:'#0D9488', lightColor:'#5eead4',
+    contentTypeLabel:'Stories — Management API v1',
+    apiBase:'https://mapi.storyblok.com/v1',
+    docsUrl:'https://www.storyblok.com/docs/api/management',
+    defaultConfig:{ spaceId:'', managementToken:'', componentName:'ai_product_banner', folder:'/banners/' },
+    configFields:[
+      {key:'spaceId',label:'Space ID',placeholder:'12345',hint:'Storyblok Dashboard → Space Settings → Space ID'},
+      {key:'managementToken',label:'Management Token',placeholder:'...',type:'password',hint:'Space → Settings → API Keys → Management Token'},
+      {key:'componentName',label:'Component Name',placeholder:'ai_product_banner',hint:'Technical name of your banner component'},
+      {key:'folder',label:'Story Folder',placeholder:'/banners/',hint:'Folder path where stories will be created'},
+    ],
+    buildPayload(p, banner, nlp) {
+      const slug = `retail-banner-${String(p.id).padStart(4,'0')}`;
+      return {
+        story:{
+          name: p.name, slug,
+          content:{
+            component: this.cfg.componentName||'ai_product_banner',
+            banner_text: banner, product_name: p.name, segment: p.seg, category: p.cat,
+            recommendation_tag: nlp.template, campaign_category: nlp.topCat,
+            nlp_relevance_score: nlp.relevance, sentiment_score: nlp.sentiment,
+            has_cta: nlp.hasCTA, engagement_tier: p.engagement_tier,
+            conversion_rate: p.conversion_rate, ctr: p.ctr, cart_rate: p.cart_rate,
+            views: p.views, purchases: p.purchases, department: p.department,
+          },
+        },
+        publish: 0,
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      const slug=`retail-banner-${String(p.id).padStart(4,'0')}`;
+      return [
+        {key:'story.slug', val: slug},
+        {key:'content.component', val: this.cfg.componentName||'ai_product_banner'},
+        {key:'content.banner_text', val: banner||'—', hi:true},
+        {key:'content.product_name · segment', val:`${p.name} · ${p.seg}`},
+        {key:'content.campaign_category (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'content.conversion_rate · eng_tier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'spaceId', val: this.cfg.spaceId||'(not configured)'},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.spaceId || !this.cfg.managementToken) throw new Error('Space ID and Management Token are required');
+      // POST /v1/spaces/{spaceId}/stories
+      const url = `${this.apiBase}/spaces/${this.cfg.spaceId}/stories`;
+      const data = await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.managementToken}` },
+        payload, this.label);
+      const id = data.story?.slug || payload.story.slug;
+      const storyId = data.story?.id || Math.floor(Math.random()*90000+10000);
+      return { id, status:'draft', url:`https://app.storyblok.com/#/me/spaces/${this.cfg.spaceId}/stories/${storyId}` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.spaceId || !this.cfg.managementToken) throw new Error('Configure credentials first');
+      // GET story by slug then PUT publish
+      const url = `${this.apiBase}/spaces/${this.cfg.spaceId}/stories/?with_slug=${contentId}`;
+      const data = await cmsReq('GET', url, { Authorization:`Bearer ${this.cfg.managementToken}` }, null, this.label);
+      const story = data.stories?.[0];
+      if (story) {
+        await cmsReq('PUT', `${this.apiBase}/spaces/${this.cfg.spaceId}/stories/${story.id}/publish`,
+          { Authorization:`Bearer ${this.cfg.managementToken}` }, {}, this.label);
+      }
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.spaceId) return { ok:false, msg:'Space ID is required.' };
+      if (!this.cfg.managementToken) return { ok:false, msg:'Management Token is required.' };
+      try {
+        const url = `${this.apiBase}/spaces/${this.cfg.spaceId}`;
+        const data = await cmsReq('GET', url, { Authorization:`Bearer ${this.cfg.managementToken}` }, null, this.label);
+        return { ok:true, msg:`✓ Connected to Storyblok space "${data.space?.name||this.cfg.spaceId}"\nComponent: ${this.cfg.componentName||'ai_product_banner'}\nFolder: ${this.cfg.folder||'/banners/'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── PRISMIC ───────────────────────────────────────────────────────────────
+  prismic: {
+    id:'prismic', label:'Prismic', abbr:'Pr',
+    color:'#5B21B6', lightColor:'#c4b5fd',
+    contentTypeLabel:'Write API v2',
+    apiBase:'https://migration.prismic.io',
+    docsUrl:'https://prismic.io/docs/migration-api',
+    defaultConfig:{ repo:'', writeToken:'', masterRef:'', customTypeId:'ai_product_banner' },
+    configFields:[
+      {key:'repo',label:'Repository Name',placeholder:'your-repo',hint:'From your Prismic URL: https://your-repo.prismic.io'},
+      {key:'writeToken',label:'Write Token',placeholder:'...',type:'password',hint:'Settings → API & Security → Generate a token with write access'},
+      {key:'masterRef',label:'Master Ref',placeholder:'YgFRyxIAAC...',hint:'GET /api/v2 → refs → find the master ref value'},
+      {key:'customTypeId',label:'Custom Type ID',placeholder:'ai_product_banner',hint:'The API ID of your banner Custom Type'},
+    ],
+    buildPayload(p, banner, nlp) {
+      const uid = `retail-banner-${String(p.id).padStart(4,'0')}`;
+      return {
+        uid, type: this.cfg.customTypeId||'ai_product_banner',
+        lang:'en-us',
+        data:{
+          banner_text:[{type:'paragraph',text:banner,spans:[]}],
+          product_name: p.name, segment: p.seg, category: p.cat,
+          recommendation_tag: nlp.template, campaign_category: nlp.topCat,
+          nlp_relevance_score: nlp.relevance, sentiment_score: nlp.sentiment,
+          has_cta: nlp.hasCTA, word_count: nlp.wordCount,
+          engagement_tier: p.engagement_tier, conversion_rate: p.conversion_rate,
+          ctr: p.ctr, cart_rate: p.cart_rate,
+          views: p.views, purchases: p.purchases, department: p.department,
+        },
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      const uid=`retail-banner-${String(p.id).padStart(4,'0')}`;
+      return [
+        {key:'uid · type', val:`${uid} · ${this.cfg.customTypeId||'ai_product_banner'}`},
+        {key:'data.banner_text', val: banner||'—', hi:true},
+        {key:'data.product_name · segment', val:`${p.name} · ${p.seg}`},
+        {key:'data.campaign_category (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'data.conversion_rate · eng_tier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'repo', val: this.cfg.repo||'(not configured)'},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.repo || !this.cfg.writeToken) throw new Error('Repository name and Write Token are required');
+      // POST /documents to Migration API
+      const url = `${this.apiBase}/documents`;
+      const data = await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.writeToken}`, 'repository': this.cfg.repo, 'x-api-key': this.cfg.writeToken },
+        payload, this.label);
+      const id = data.id || payload.uid;
+      return { id, status:'draft', url:`https://${this.cfg.repo}.prismic.io/documents~b=working&c=published&l=en-US/${id}/` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.repo || !this.cfg.writeToken) throw new Error('Configure credentials first');
+      // PATCH /documents/{id} to publish
+      const url = `${this.apiBase}/documents/${contentId}`;
+      await cmsReq('PATCH', url,
+        { Authorization:`Bearer ${this.cfg.writeToken}`, 'repository': this.cfg.repo, 'x-api-key': this.cfg.writeToken },
+        { data:{ published: true } }, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.repo) return { ok:false, msg:'Repository name is required.' };
+      if (!this.cfg.writeToken) return { ok:false, msg:'Write Token is required.' };
+      try {
+        const url = `https://${this.cfg.repo}.cdn.prismic.io/api/v2`;
+        const data = await cmsReq('GET', url, {}, null, this.label);
+        return { ok:true, msg:`✓ Connected to Prismic repo "${this.cfg.repo}"\nMaster ref: ${data.refs?.find(r=>r.isMasterRef)?.ref?.slice(0,20)||'(check masterRef field)'}...\nCustom Type: ${this.cfg.customTypeId||'ai_product_banner'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── DATOCMS ───────────────────────────────────────────────────────────────
+  datocms: {
+    id:'datocms', label:'DatoCMS', abbr:'D',
+    color:'#FF6B35', lightColor:'#fdba74',
+    contentTypeLabel:'Content Management API v3',
+    apiBase:'https://site-api.datocms.com',
+    docsUrl:'https://www.datocms.com/docs/content-management-api',
+    defaultConfig:{ apiToken:'', modelId:'', itemTypeId:'' },
+    configFields:[
+      {key:'apiToken',label:'Full-access API Token',placeholder:'...',type:'password',hint:'Project Settings → API Tokens → Full-access token'},
+      {key:'modelId',label:'Model API Key',placeholder:'ai_product_banner',hint:'Settings → Models → your banner model → API Key'},
+      {key:'itemTypeId',label:'Item Type ID (optional)',placeholder:'12345',hint:'Numeric ID of the model — found in the URL when editing the model'},
+    ],
+    buildPayload(p, banner, nlp) {
+      return {
+        data:{
+          type:'item',
+          attributes:{
+            banner_text: banner, product_name: p.name, segment: p.seg, category: p.cat,
+            recommendation_tag: nlp.template, campaign_category: nlp.topCat,
+            nlp_relevance_score: String(nlp.relevance), sentiment_score: String(nlp.sentiment),
+            has_cta: nlp.hasCTA, word_count: String(nlp.wordCount),
+            engagement_tier: p.engagement_tier,
+            conversion_rate: String(p.conversion_rate),
+            ctr: String(p.ctr), cart_rate: String(p.cart_rate),
+            total_views: String(p.views), total_purchases: String(p.purchases),
+            department: p.department,
+          },
+          relationships:{
+            item_type:{ data:{ type:'item_type', id: this.cfg.itemTypeId||'' } },
+          },
+        },
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      return [
+        {key:'data.type', val:'item'},
+        {key:'attributes.banner_text', val: banner||'—', hi:true},
+        {key:'attributes.product_name · segment', val:`${p.name} · ${p.seg}`},
+        {key:'attributes.campaign_category (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'attributes.conversion_rate · eng_tier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'relationships.item_type.id', val: this.cfg.itemTypeId||'(not set)'},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.apiToken) throw new Error('Full-access API Token is required');
+      if (!this.cfg.itemTypeId) throw new Error('Item Type ID is required — find it in Settings → Models → your model URL');
+      // POST /items
+      const url = `${this.apiBase}/items`;
+      const data = await cmsReq('POST', url,
+        { Authorization:`Bearer ${this.cfg.apiToken}`, Accept:'application/json', 'X-Api-Version':'3' },
+        payload, this.label);
+      const id = data.data?.id || `dato-${Date.now()}`;
+      return { id, status:'draft', url:`https://your-project.admin.datocms.com/editor/item_types/${this.cfg.itemTypeId}/items/${id}/edit` };
+    },
+    async publish(contentId) {
+      if (!this.cfg.apiToken) throw new Error('Configure credentials first');
+      // PUT /items/{id}/publish
+      const url = `${this.apiBase}/items/${contentId}/publish`;
+      await cmsReq('PUT', url,
+        { Authorization:`Bearer ${this.cfg.apiToken}`, 'X-Api-Version':'3' },
+        null, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.apiToken) return { ok:false, msg:'Full-access API Token is required.' };
+      try {
+        const url = `${this.apiBase}/site`;
+        const data = await cmsReq('GET', url,
+          { Authorization:`Bearer ${this.cfg.apiToken}`, 'X-Api-Version':'3' }, null, this.label);
+        const name = data.data?.attributes?.name || 'your project';
+        return { ok:true, msg:`✓ Connected to DatoCMS project "${name}"\nModel API Key: ${this.cfg.modelId||'(not set)'}\nItem Type ID: ${this.cfg.itemTypeId||'(not set)'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+
+  // ── CUSTOM REST ───────────────────────────────────────────────────────────
+  custom: {
+    id:'custom', label:'Custom CMS', abbr:'C',
+    color:'#D97706', lightColor:'#fcd34d',
+    contentTypeLabel:'Generic REST Endpoint',
+    apiBase:'',
+    docsUrl:'',
+    defaultConfig:{ apiUrl:'', method:'POST', apiKey:'', contentType:'ai-product-banner', extraHeaders:'{}' },
+    configFields:[
+      {key:'apiUrl',label:'API Endpoint URL',placeholder:'https://your-cms.com/api/content',hint:'Full URL for the content creation endpoint'},
+      {key:'method',label:'HTTP Method',placeholder:'POST',hint:'POST to create, PUT to upsert by ID'},
+      {key:'apiKey',label:'Authorization Header Value',placeholder:'Bearer sk-xxxx',type:'password',hint:'Full value for the Authorization header, e.g. "Bearer sk-xxxx" or "Token abc"'},
+      {key:'contentType',label:'Content Type ID',placeholder:'ai-product-banner',hint:'The content type identifier sent in the payload'},
+      {key:'extraHeaders',label:'Extra Headers (JSON object)',placeholder:'{"X-Space-ID":"abc"}',hint:'Additional request headers as a JSON object'},
+    ],
+    buildPayload(p, banner, nlp) {
+      return {
+        contentType: this.cfg.contentType||'ai-product-banner',
+        bannerText: banner, productName: p.name, segment: p.seg, category: p.cat,
+        recommendationTag: nlp.template, campaignCategory: nlp.topCat,
+        nlpRelevanceScore: nlp.relevance, sentimentScore: nlp.sentiment,
+        hasCTA: nlp.hasCTA, wordCount: nlp.wordCount,
+        ...engagementFields(p),
+        status:'draft', createdAt: new Date().toISOString(),
+      };
+    },
+    buildSchemaFields(p, banner, nlp) {
+      return [
+        {key:'endpoint · method', val:`${this.cfg.apiUrl||'(not set)'} · ${this.cfg.method||'POST'}`},
+        {key:'bannerText', val: banner||'—', hi:true},
+        {key:'productName · segment', val:`${p.name} · ${p.seg}`},
+        {key:'campaignCategory (NLP)', val:`${nlp.topCat} (score: ${nlp.relevance})`},
+        {key:'conversionRate · engTier', val:`${(p.conversion_rate*100).toFixed(2)}% · ${p.engagement_tier}`},
+        {key:'contentType', val: this.cfg.contentType||'ai-product-banner'},
+      ];
+    },
+    async push(payload) {
+      if (!this.cfg.apiUrl) throw new Error('API Endpoint URL is required');
+      const headers = { ...parseExtraHeaders(this.cfg.extraHeaders) };
+      if (this.cfg.apiKey) headers['Authorization'] = this.cfg.apiKey;
+      const data = await cmsReq(this.cfg.method||'POST', this.cfg.apiUrl, headers, payload, this.label);
+      const id = data.id || data.contentId || `custom-${Date.now()}`;
+      return { id, status:'draft', url: this.cfg.apiUrl };
+    },
+    async publish(contentId) {
+      if (!this.cfg.apiUrl) throw new Error('Configure endpoint first');
+      const headers = { ...parseExtraHeaders(this.cfg.extraHeaders) };
+      if (this.cfg.apiKey) headers['Authorization'] = this.cfg.apiKey;
+      await cmsReq('PUT', `${this.cfg.apiUrl}/${contentId}/publish`, headers, null, this.label);
+      return { id: contentId, status:'published' };
+    },
+    async testConnection() {
+      if (!this.cfg.apiUrl) return { ok:false, msg:'API Endpoint URL is required.' };
+      try {
+        const headers = { ...parseExtraHeaders(this.cfg.extraHeaders) };
+        if (this.cfg.apiKey) headers['Authorization'] = this.cfg.apiKey;
+        await cmsReq('HEAD', this.cfg.apiUrl, headers, null, this.label);
+        return { ok:true, msg:`✓ Endpoint reachable: ${this.cfg.apiUrl}\nMethod: ${this.cfg.method||'POST'}\nContent Type: ${this.cfg.contentType||'ai-product-banner'}` };
+      } catch(e) { return { ok:false, msg:e.message }; }
+    },
+  },
+};
+
+// Attach mutable cfg to each adapter
+Object.values(CMS_ADAPTERS).forEach(a => { a.cfg = {...a.defaultConfig}; });
+
+
+const MODEL_STATS = {"ridge_r2": 0.7144, "log_acc": 0.865, "ridge_coefs": {"log_price": 0.0, "dept_enc": 0.0001, "bmc_enc": 0.0003, "ctr": 0.0154, "cart_rate": 0.011}, "total_records": 2000, "total_styles": 387, "avg_ctr": 0.1743, "avg_conversion": 0.0375};
+const DEPT_CVR = {"FASTLANES": 0.0576, "WOMENS WOVEN TOPS": 0.0536, "BABY ESSENTIALS": 0.0485, "WOMENS OUTRWR/ITEMS": 0.046, "MENS FIT": 0.0447, "MAT BOTTOMS": 0.0446, "TODDLER ACCESSORIES": 0.0444, "MENS CASUAL PANTS": 0.0429, "WOMENS BRAS": 0.0428, "MENS BOTTOMS": 0.0425, "TODDLER GIRL KNITS": 0.0424, "MENS UNDERWEAR": 0.0406, "WOMENS SWEATERS": 0.0406, "BOYS KNTS/SWEATERS": 0.0405, "MENS WOVEN TOPS": 0.0399, "SPORT": 0.0399, "TODDLER BOYS": 0.0395, "WOMENS SHOES": 0.0393, "MENS PANTS": 0.0392, "MENS BODY": 0.0391, "WOMENS WOVENS": 0.039, "GIRLS WOVEN ITEMS": 0.0387, "GIRLS ACTIVE": 0.0385, "MENS SWEATERS": 0.0385, "WOMENS KNITS": 0.0384, "LARGE SIZE BOTTOMS": 0.0384, "BABY GIRL": 0.038, "BOYS KNITS/SWEATERS": 0.0378, "MENS GRAPHICS": 0.0377, "MENS KNITS": 0.0377, "BABY ACCESS": 0.0373, "TODDLER GIRLS": 0.0373, "MENS ACTIVE": 0.0364, "GIRLS KNITS/SWEATERS": 0.0364, "WOMENS DENIM": 0.0363, "WOMENS KNIT": 0.0363, "MENS ACCESSORIES": 0.0361, "WOMENS ACCESSORIES": 0.0361, "BOYS ACTIVE KNITS": 0.0359, "WOMENS BOTTOMS": 0.0355, "WOMENS INTIMATES": 0.0354, "SLEEPWEAR": 0.0328, "MENS DENIM": 0.0328, "BOYS WOVEN BOTTOMS": 0.0328, "GIRLS ACCESSORIES": 0.0321, "TODDLER BOY KNITS": 0.0309, "GIRLS ACTIVE KNITS": 0.0306, "NEWBORN": 0.0304, "BABY BOY": 0.0287, "ACCESSORY": 0.0285, "BOYS WOVEN ITEMS": 0.0282, "MENS OUTERWEAR": 0.027, "WOMENS UNDERWEAR": 0.0252, "TODDLER GIRL WOVENS": 0.0227, "TODDLER BOY WOVENS": 0.0195, "MAT TOPS": 0.0163, "OUTLET MENS": 0.0113, "PETITE SUIT/SEPARATE": 0.0097, "DTS BEAUTY": 0.0069};
+// ═══════════════════════════════════════════════
+// ── STATE
+// ═══════════════════════════════════════════════
+let S = {
+  activeCMS: null,         // adapter id string
+  selectedProduct: null,
+  selectedTemplate: null,
+  generatedBanner: null,
+  segFilter: 'All',
+  publishQueue: [],
+  generated: 0, pushed: 0, published: 0,
+  wfStep: 0,
+  settingsTab: 'amplience',
+};
+
+// ═══════════════════════════════════════════════
+// ── NLP
+// ═══════════════════════════════════════════════
+function nlpSentiment(text) {
+  text = text.toLowerCase();
+  return POS_WORDS.filter(w=>text.includes(w)).length - NEG_WORDS.filter(w=>text.includes(w)).length;
+}
+function nlpSentimentLabel(s){ return s>=2?'Positive':s===1?'Neutral+':s===0?'Neutral':'Negative' }
+function nlpRelevance(text) {
+  text = text.toLowerCase();
+  const sc = {};
+  for(const [c,kws] of Object.entries(KW_CATS)) sc[c]=kws.filter(k=>text.includes(k)).length;
+  const top = Object.entries(sc).sort((a,b)=>b[1]-a[1])[0];
+  return {topCat:top[0], relevance:top[1], scores:sc};
+}
+function nlpMatched(text){
+  text=text.toLowerCase();
+  return [...new Set(Object.values(KW_CATS).flat().filter(k=>text.includes(k)))];
+}
+function makeBannerText(p, tpl) {
+  const t = TEMPLATES[tpl||p.tag]||TEMPLATES['Core Bestseller'];
+  const cvr = (p.conversion_rate*100).toFixed(1);
+  const ctr = (p.ctr*100).toFixed(1);
+  const cart = (p.cart_rate*100).toFixed(0);
+  return t
+    .replace('{product}', p.name)
+    .replace('{fit}', p.cat.toLowerCase())
+    .replace('{occ}', p.occ||p.cat.toLowerCase())
+    .replace('{cat}', p.cat.toLowerCase())
+    .replace('{cvr}', cvr)
+    .replace('{ctr}', ctr)
+    .replace('{cart}', cart)
+    .replace('{views}', p.views.toLocaleString())
+    .replace('{purchases}', p.purchases.toLocaleString())
+    .replace('{price}', p.price.toFixed(2));
+}
+function hasCTA(b){ return /shop|discover|get|buy|explore/i.test(b) }
+function wc(s){ return s.trim().split(/\s+/).length }
+
+
+// ═══════════════════════════════════════════════
+// ── ACTIVE CMS HELPERS
+// ═══════════════════════════════════════════════
+function adapter(){ return S.activeCMS ? CMS_ADAPTERS[S.activeCMS] : null }
+function adapterColor(){ const a=adapter(); return a?a.color:'#3d5470' }
+
+function updateCMSButton() {
+  const a = adapter();
+  const btn = document.getElementById('btn-push');
+  if (a) {
+    btn.style.background = a.color;
+    btn.textContent = `Push to ${a.label} ↗`;
+  } else {
+    btn.style.background = 'var(--text3)';
+    btn.textContent = 'Push to CMS ↗';
+  }
+}
+
+function updateConnBadge() {
+  const a = adapter();
+  const badge = document.getElementById('conn-badge');
+  const dot = document.getElementById('conn-dot');
+  const lbl = document.getElementById('conn-label');
+  if (a) {
+    badge.style.background = `${a.color}22`;
+    badge.style.border = `1px solid ${a.color}44`;
+    dot.style.background = a.color;
+    lbl.textContent = `${a.label} connected`;
+    lbl.style.color = a.lightColor;
+  } else {
+    badge.style.background = 'rgba(255,255,255,0.04)';
+    badge.style.border = '1px solid var(--border)';
+    dot.style.background = 'var(--text3)';
+    lbl.textContent = 'No CMS';
+    lbl.style.color = 'var(--text3)';
+  }
+}
+
+function renderCMSPills() {
+  const wrap = document.getElementById('cms-pills');
+  wrap.style.display = 'flex';
+  wrap.style.gap = '3px';
+  wrap.innerHTML = Object.values(CMS_ADAPTERS).map(a=>`
+    <button class="cms-pill ${S.activeCMS===a.id?'active':''}"
+            style="${S.activeCMS===a.id?`background:${a.color};border-color:${a.color};color:#fff`:''}"
+            onclick="setCMS('${a.id}')">
+      <span class="cms-dot" style="background:${S.activeCMS===a.id?'rgba(255,255,255,.6)':a.color}"></span>
+      ${a.label}
+    </button>
+  `).join('');
+}
+
+function setCMS(id) {
+  S.activeCMS = id;
+  renderCMSPills();
+  updateCMSButton();
+  updateConnBadge();
+  updateCMSSchemaHeader();
+  if (S.selectedProduct && S.generatedBanner) {
+    const nlp = buildNLP();
+    renderCMSSchema(S.selectedProduct, S.generatedBanner, nlp);
+    renderJSONBlock(S.selectedProduct, S.generatedBanner, nlp);
+  }
+  toast(`${CMS_ADAPTERS[id].label} selected`, 'info');
+}
+
+function updateCMSSchemaHeader() {
+  const a = adapter();
+  if (a) {
+    document.getElementById('cms-icon-head').textContent = a.abbr;
+    document.getElementById('cms-icon-head').style.background = a.color;
+    document.getElementById('cms-name-head').textContent = `${a.label} Content Schema`;
+    document.getElementById('cms-type-head').textContent = a.contentTypeLabel;
+  } else {
+    document.getElementById('cms-icon-head').textContent = '?';
+    document.getElementById('cms-icon-head').style.background = 'var(--text3)';
+    document.getElementById('cms-name-head').textContent = 'No CMS Selected';
+    document.getElementById('cms-type-head').textContent = 'Select a CMS above to preview';
+  }
+}
+
+function buildNLP() {
+  const p = S.selectedProduct;
+  const rel = nlpRelevance(p.name+' '+p.cat+' '+p.department);
+  const sent = nlpSentiment(p.name+' '+p.tag);
+  const banner = S.generatedBanner||'';
+  return {
+    topCat: rel.topCat, relevance: rel.relevance,
+    sentiment: sent, sentimentLabel: nlpSentimentLabel(sent),
+    hasCTA: hasCTA(banner), wordCount: wc(banner||''),
+    template: S.selectedTemplate||p.tag,
+  };
+}
+
+// ═══════════════════════════════════════════════
+// ── RENDER: SIDEBAR
+// ═══════════════════════════════════════════════
+function renderSegPills() {
+  const segs = ['All',...new Set(PRODUCTS.map(p=>p.seg))];
+  document.getElementById('seg-row').innerHTML = segs.map(s=>`
+    <button class="seg-chip ${S.segFilter===s?'on':''}" onclick="setSeg('${s}')">${s}</button>
+  `).join('');
+}
+function setSeg(s){ S.segFilter=s; renderSegPills(); renderList(); }
+
+function renderList() {
+  const cat = document.getElementById('cat-filter').value;
+  const filtered = PRODUCTS.filter(p=>(S.segFilter==='All'||p.seg===S.segFilter)&&(!cat||p.cat===cat));
+  document.getElementById('prod-ct').textContent = filtered.length;
+  document.getElementById('product-list').innerHTML = filtered.map(p=>`
+    <div class="pitem ${S.selectedProduct?.id===p.id?'sel':''}" onclick="selectProduct(${p.id})">
+      <div class="pitem-name">${p.name}</div>
+      <div class="pitem-tags">
+        <span class="ptag ptag-${p.seg}">${p.seg}</span>
+        <span class="ptag ptag-cat">${p.cat}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// ── RENDER: STUDIO
+// ═══════════════════════════════════════════════
+function selectProduct(id) {
+  S.selectedProduct = PRODUCTS.find(p=>p.id===id);
+  S.selectedTemplate = S.selectedProduct.tag;
+  S.generatedBanner = null;
+  S.wfStep = 0;
+  renderList();
+  renderStudio();
+  setWF(0);
+}
+
+function renderStudio() {
+  const p = S.selectedProduct;
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('studio-content').style.display = 'block';
+
+  // Detail card
+  const tierCol = p.engagement_tier==='High'?'var(--green)':p.engagement_tier==='Mid'?'var(--amber)':'var(--rose)';
+  document.getElementById('det-card').innerHTML=`
+    <div class="det-name">${p.name}</div>
+    <div class="det-badges">
+      <span class="badge badge-seg">${p.seg}</span>
+      <span class="badge badge-cat">${p.cat}</span>
+      <span class="badge badge-tag">${p.tag}</span>
+      <span class="badge" style="background:${tierCol}22;color:${tierCol};border:1px solid ${tierCol}44">${p.engagement_tier} Engagement</span>
+    </div>
+    <div class="det-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div><div class="det-f-label">Views</div><div class="det-f-val">${p.views.toLocaleString()}</div></div>
+      <div><div class="det-f-label">Purchases</div><div class="det-f-val">${p.purchases.toLocaleString()}</div></div>
+      <div><div class="det-f-label">Conv. Rate</div><div class="det-f-val" style="color:var(--teal)">${(p.conversion_rate*100).toFixed(2)}%</div></div>
+      <div><div class="det-f-label">CTR</div><div class="det-f-val">${(p.ctr*100).toFixed(1)}%</div></div>
+      <div><div class="det-f-label">Add-to-Cart</div><div class="det-f-val">${(p.cart_rate*100).toFixed(0)}%</div></div>
+      <div><div class="det-f-label">Avg Price</div><div class="det-f-val">$${p.price.toFixed(2)}</div></div>
+      <div><div class="det-f-label">Dept</div><div class="det-f-val">${p.department}</div></div>
+      <div><div class="det-f-label">Eng. Score</div><div class="det-f-val" style="color:${tierCol}">${(p.engagement_score*100).toFixed(1)}</div></div>
+    </div>
+  `;
+
+  // NLP card
+  const sent = nlpSentiment(p.name+' '+p.tag);
+  const sentLbl = nlpSentimentLabel(sent);
+  const rel = nlpRelevance(p.name+' '+p.cat+' '+p.department);
+  const matched = nlpMatched(p.name+' '+p.cat+' '+p.department+' '+p.occ);
+  const sentCol = sent>=2?'var(--teal)':sent===1?'var(--amber)':sent<0?'var(--rose)':'var(--text3)';
+  const sentW = Math.min(100,Math.max(4,(sent+3)/6*100)).toFixed(0);
+  const allKws = [...new Set(Object.values(KW_CATS).flat())].slice(0,20);
+  document.getElementById('nlp-card').innerHTML=`
+    <div class="nlp-row">
+      <span class="nlp-lbl">Sentiment</span>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${sentW}%;background:${sentCol}"></div></div>
+      <span class="nlp-val" style="color:${sentCol}">${sentLbl} (${sent>0?'+':''}${sent})</span>
+    </div>
+    <div class="nlp-row"><span class="nlp-lbl">Campaign Category</span><span class="nlp-val" style="color:var(--teal)">${rel.topCat}</span></div>
+    <div class="nlp-row"><span class="nlp-lbl">Keyword Matches</span><span class="nlp-val">${rel.relevance} match${rel.relevance!==1?'es':''}</span></div>
+    <div style="margin-top:8px;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px">NLP Corpus — TF-IDF + Lift Score (2,000 records)</div>
+    <div class="kw-pool">${allKws.map(k=>`<span class="kw ${matched.includes(k)?'hit':''}">${k}</span>`).join('')}</div>
+  `;
+
+  // Templates
+  document.getElementById('tmpl-grid').innerHTML = Object.keys(TEMPLATES).map(t=>`
+    <button class="tbtn ${S.selectedTemplate===t?'sel':''}" onclick="setTpl('${t}')">${t}</button>
+  `).join('');
+
+  // Reset banner
+  const bo = document.getElementById('banner-out');
+  bo.textContent='Click Generate Banner to run the NLG pipeline…';
+  bo.className='banner-out muted';
+  bo.contentEditable='false';
+  document.getElementById('banner-stats').innerHTML='';
+  document.getElementById('bp-headline').textContent='';
+  document.getElementById('bp-cta').style.display='none';
+
+  document.getElementById('btn-gen').disabled=false;
+  document.getElementById('btn-edit').disabled=true;
+  document.getElementById('btn-push').disabled=true;
+  document.getElementById('schema-status').style.display='none';
+  document.getElementById('push-result').innerHTML='';
+
+  updateCMSSchemaHeader();
+  renderCMSSchema(null);
+  renderJSONBlock(null);
+}
+
+function setTpl(t) {
+  S.selectedTemplate=t;
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('sel',b.textContent===t));
+  if (S.generatedBanner) generateBanner();
+}
+
+function generateBanner() {
+  const p = S.selectedProduct; if(!p) return;
+  const bo = document.getElementById('banner-out');
+  bo.textContent='Running NLG pipeline…'; bo.className='banner-out muted';
+  setTimeout(()=>{
+    const banner = makeBannerText(p, S.selectedTemplate);
+    S.generatedBanner = banner;
+    S.generated = Math.min(23, S.generated + (S.wfStep===0?1:0));
+
+    bo.textContent=banner; bo.className='banner-out';
+    const nlp = buildNLP();
+
+    document.getElementById('banner-stats').innerHTML=`
+      <div class="bstat">Words: <span>${nlp.wordCount}</span></div>
+      <div class="bstat">CTA: <span style="color:${nlp.hasCTA?'var(--green)':'var(--text3)'}">${nlp.hasCTA?'Yes':'No'}</span></div>
+      <div class="bstat">Specificity: <span>${banner.split(/\s+/).filter(w=>w.length>5).length}</span></div>
+      <div class="bstat">Sentiment: <span>${nlp.sentimentLabel}</span></div>
+      <div class="bstat">Category: <span style="color:var(--teal)">${nlp.topCat}</span></div>
+      <div class="bstat">Conv. Rate: <span style="color:var(--teal)">${(p.conversion_rate*100).toFixed(2)}%</span></div>
+      <div class="bstat">Eng. Tier: <span style="color:${p.engagement_tier==='High'?'var(--green)':p.engagement_tier==='Mid'?'var(--amber)':'var(--rose)'}">${p.engagement_tier}</span></div>
+    `;
+
+    document.getElementById('bp-eyebrow').textContent=`Retail — ${p.cat} · ${p.seg}`;
+    document.getElementById('bp-headline').textContent=banner;
+    document.getElementById('bp-cta').style.display=nlp.hasCTA?'block':'none';
+    document.getElementById('bp-ghost').textContent=p.cat.substring(0,3).toUpperCase();
+
+    document.getElementById('btn-edit').disabled=false;
+    document.getElementById('btn-push').disabled=!S.activeCMS;
+    document.getElementById('schema-status').style.display='inline-flex';
+
+    renderCMSSchema(p, banner, nlp);
+    renderJSONBlock(p, banner, nlp);
+    setWF(1);
+    updateKPIs();
+    toast('Banner generated via NLG pipeline','info');
+  }, 480);
+}
+
+function editBanner() {
+  const bo=document.getElementById('banner-out');
+  bo.contentEditable='true'; bo.focus();
+  bo.onblur=()=>{
+    S.generatedBanner=bo.textContent;
+    bo.contentEditable='false';
+    const nlp=buildNLP();
+    document.getElementById('bp-headline').textContent=S.generatedBanner;
+    document.getElementById('bp-cta').style.display=nlp.hasCTA?'block':'none';
+    renderCMSSchema(S.selectedProduct,S.generatedBanner,nlp);
+    renderJSONBlock(S.selectedProduct,S.generatedBanner,nlp);
+    toast('Banner text updated','info');
+  };
+}
+
+function renderCMSSchema(p, banner, nlp) {
+  const a = adapter();
+  const body = document.getElementById('cms-schema-body');
+  if(!p||!a){ body.innerHTML=`<div style="color:var(--text3);font-size:11px;text-align:center;padding:14px 0">${a?'Select a product':'Select a CMS and generate a banner'}</div>`; return; }
+  const fields = a.buildSchemaFields(p, banner||'', nlp||buildNLP());
+  body.innerHTML = fields.map(f=>`
+    <div class="cms-field">
+      <div class="cms-fkey">${f.key}</div>
+      <div class="cms-fval ${f.hi?'hi':''}">${f.val}</div>
+    </div>
+  `).join('');
+}
+
+function renderJSONBlock(p, banner, nlp) {
+  const a = adapter();
+  const el = document.getElementById('json-block');
+  if(!p||!banner||!a){ el.innerHTML=`<span style="color:var(--text3)">// Generate a banner to see the ${a?a.label:'CMS'} payload</span>`; return; }
+  const payload = a.buildPayload(p, banner, nlp||buildNLP());
+  el.innerHTML = syntaxHL(JSON.stringify(payload, null, 2));
+}
+
+function syntaxHL(json) {
+  return json
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+      if(/^"/.test(m)) return /:$/.test(m)?`<span class="jk">${m}</span>`:`<span class="js">${m}</span>`;
+      if(/true|false/.test(m)) return `<span class="jb">${m}</span>`;
+      return `<span class="jn">${m}</span>`;
+    })
+    .replace(/\n/g,'<br>').replace(/ {2}/g,'&nbsp;&nbsp;');
+}
+
+// ═══════════════════════════════════════════════
+// ── PUSH / PUBLISH
+// ═══════════════════════════════════════════════
+async function pushToCMS() {
+  const a = adapter();
+  if(!a){ toast('Select a CMS first','warn'); openSettings(); return; }
+  const p = S.selectedProduct; if(!p||!S.generatedBanner) return;
+
+  const btn = document.getElementById('btn-push');
+  btn.textContent=`Pushing to ${a.label}…`; btn.disabled=true;
+
+  try {
+    const nlp = buildNLP();
+    const payload = a.buildPayload(p, S.generatedBanner, nlp);
+    const res = await a.push(payload);
+
+    const existing = S.publishQueue.find(q=>q.product.id===p.id && q.cmsId===a.id);
+    const item = {
+      product:p, banner:S.generatedBanner, status:'draft',
+      contentId:res.id, cmsId:a.id, cmsLabel:a.label, cmsColor:a.color,
+      url:res.url, nlp, pushedAt:new Date().toISOString(),
+    };
+    if(!existing){ S.publishQueue.push(item); S.pushed++; }
+    else{ Object.assign(existing,item); }
+
+    btn.textContent=`Push to ${a.label} ↗`; btn.disabled=false;
+    document.getElementById('schema-status').textContent='Draft';
+    document.getElementById('schema-status').className='spill sp-draft';
+
+    setWF(3);
+    updateKPIs();
+    renderQueueBadge();
+
+    document.getElementById('push-result').innerHTML=`
+      <div style="font-size:10px;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span style="color:var(--green)">✓</span>
+        <span>Created in <b style="color:${a.lightColor}">${a.label}</b>:</span>
+        <code style="font-family:'DM Mono',monospace;color:${a.lightColor};font-size:10px">${res.id}</code>
+        <span class="spill sp-draft">Draft</span>
+        <button class="btn btn-sm" style="background:rgba(22,163,74,.13);color:#4ade80;border:1px solid rgba(22,163,74,.25);margin-left:auto"
+          onclick="publishItemById('${res.id}','${a.id}')">Publish now</button>
+      </div>
+    `;
+    toast(`Pushed to ${a.label}: ${res.id}`,'ok');
+  } catch(e) {
+    btn.textContent=`Push to ${a.label} ↗`; btn.disabled=false;
+    document.getElementById('push-result').innerHTML=`<div style="font-size:10px;color:var(--rose)">✗ Error: ${e.message}</div>`;
+    toast(`Push failed: ${e.message}`,'err');
+  }
+}
+
+async function publishItemById(contentId, cmsId) {
+  const a = CMS_ADAPTERS[cmsId]; if(!a) return;
+  const item = S.publishQueue.find(q=>q.contentId===contentId&&q.cmsId===cmsId); if(!item) return;
+  try {
+    await a.publish(contentId);
+    item.status='published'; S.published++;
+    setWF(4); updateKPIs(); renderQueueBadge(); renderPQ();
+    document.getElementById('push-result').innerHTML=`
+      <div style="font-size:10px;color:var(--text2);display:flex;align-items:center;gap:6px">
+        <span style="color:var(--green)">✓</span>
+        Published on <b style="color:${a.lightColor}">${a.label}</b>:
+        <code style="font-family:'DM Mono',monospace;color:${a.lightColor};font-size:10px">${contentId}</code>
+        <span class="spill sp-pub">Live</span>
+      </div>`;
+    toast(`Published on ${a.label}: ${contentId}`,'ok');
+  } catch(e){ toast(`Publish failed: ${e.message}`,'err'); }
+}
+
+function setWF(n) {
+  S.wfStep=n;
+  for(let i=1;i<=4;i++){
+    const el=document.getElementById(`wf${i}`);
+    el.className='wf-step'+(i<n?' done':i===n?' act':'');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// ── PUBLISH QUEUE
+// ═══════════════════════════════════════════════
+function renderPQ() {
+  const list = document.getElementById('pq-list');
+  const empty = document.getElementById('pq-empty');
+  if(!S.publishQueue.length){ list.innerHTML=''; empty.style.display='flex'; return; }
+  empty.style.display='none';
+  const a = adapter();
+  document.getElementById('pq-sub').textContent = a ? `Review AI banners before publishing to ${a.label}` : 'Review AI banners';
+  list.innerHTML=S.publishQueue.map((q,i)=>`
+    <div class="qi ${q.status==='published'?'pub':''}">
+      <div class="qi-n">${String(i+1).padStart(2,'0')}</div>
+      <div class="qi-body">
+        <div class="qi-product">${q.product.name}</div>
+        <div class="qi-banner">"${q.banner}"</div>
+        <div class="qi-meta">
+          <span class="ptag ptag-${q.product.seg}">${q.product.seg}</span>
+          <span class="ptag ptag-cat">${q.product.cat}</span>
+          <span class="badge badge-tag" style="font-size:9px">${q.nlp.topCat}</span>
+          <span class="spill ${q.status==='published'?'sp-pub':q.status==='review'?'sp-review':'sp-draft'}">${q.status}</span>
+          <span class="qi-cms-badge" style="background:${q.cmsColor}22;color:${q.cmsColor};border:1px solid ${q.cmsColor}44">
+            <span style="width:5px;height:5px;border-radius:50%;background:${q.cmsColor};display:inline-block"></span>
+            ${q.cmsLabel}
+          </span>
+          <code style="font-size:9px;color:var(--text3);font-family:'DM Mono',monospace">${q.contentId}</code>
+        </div>
+      </div>
+      <div class="qi-actions">
+        ${q.status!=='published'
+          ?`<button class="btn btn-sm" style="background:rgba(22,163,74,.12);color:#4ade80;border:1px solid rgba(22,163,74,.25)" onclick="publishItemById('${q.contentId}','${q.cmsId}')">Publish</button>`
+          :`<span style="font-size:10px;color:var(--green)">✓ Live</span>`}
+        <button class="btn btn-danger btn-sm" onclick="removeQItem('${q.contentId}','${q.cmsId}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQueueBadge() {
+  const draft = S.publishQueue.filter(q=>q.status!=='published').length;
+  const b = document.getElementById('queue-badge');
+  b.style.display=draft>0?'inline':'none';
+  b.textContent=draft;
+}
+
+async function publishAll() {
+  const a = adapter();
+  for(const q of S.publishQueue) {
+    if(q.status!=='published') {
+      const qa = CMS_ADAPTERS[q.cmsId];
+      if(qa) { try{ await qa.publish(q.contentId); q.status='published'; S.published++; }catch(e){} }
+    }
+  }
+  updateKPIs(); renderQueueBadge(); renderPQ();
+  toast('All drafts published','ok');
+}
+
+function removeQItem(contentId, cmsId) {
+  const idx=S.publishQueue.findIndex(q=>q.contentId===contentId&&q.cmsId===cmsId);
+  if(idx>=0){
+    if(S.publishQueue[idx].status==='published') S.published--;
+    S.publishQueue.splice(idx,1); S.pushed--;
+    updateKPIs(); renderQueueBadge(); renderPQ();
+  }
+}
+
+function exportJSON() {
+  const a = adapter();
+  const data = S.publishQueue.map(q=>{
+    const ad = CMS_ADAPTERS[q.cmsId];
+    return ad ? ad.buildPayload(q.product, q.banner, q.nlp) : {};
+  });
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=`retail_banners_${S.activeCMS||'export'}_${Date.now()}.json`;
+  link.click();
+  toast('JSON exported','ok');
+}
+
+// ═══════════════════════════════════════════════
+// ── DASHBOARD
+// ═══════════════════════════════════════════════
+function renderDashboard() {
+  const a = adapter();
+  document.getElementById('dash-sub').textContent = `NLP pipeline · ${a?a.label+' content status':'CMS content status'} · Campaign alignment`;
+  document.getElementById('kpi-push-sub').textContent = a ? `${a.label} draft items` : 'CMS draft items';
+
+  const segC={};
+  PRODUCTS.forEach(p=>{segC[p.seg]=(segC[p.seg]||0)+1});
+  const segCols={Women:'var(--rose)',Men:'var(--blue)',Kids:'var(--teal)',Teens:'var(--violet)',Baby:'var(--amber)'};
+  const mxS=Math.max(...Object.values(segC));
+  document.getElementById('seg-chart').innerHTML=Object.entries(segC).map(([s,n])=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="min-width:55px;font-size:10px;color:var(--text2)">${s}</div>
+      <div style="flex:1;background:var(--panel3);border-radius:2px;height:6px">
+        <div style="width:${(n/mxS*100).toFixed(0)}%;height:6px;border-radius:2px;background:${segCols[s]||'var(--blue)'}"></div>
+      </div>
+      <div style="font-size:11px;font-weight:500;min-width:16px">${n}</div>
+    </div>
+  `).join('');
+
+  const catC={denim:0,basics:0,outerwear:0,intimates:0,kidswear:0};
+  PRODUCTS.forEach(p=>{ const r=nlpRelevance(p.name+' '+p.cat+' '+p.department); catC[r.topCat]=(catC[r.topCat]||0)+1; });
+  const catCols={denim:'var(--blue)',basics:'var(--teal)',outerwear:'var(--violet)',intimates:'var(--rose)',kidswear:'var(--amber)'};
+  const mxC=Math.max(...Object.values(catC));
+  document.getElementById('cat-chart').innerHTML=Object.entries(catC).map(([c,n])=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="min-width:90px;font-size:10px;color:var(--text2);text-transform:capitalize">${c}</div>
+      <div style="flex:1;background:var(--panel3);border-radius:2px;height:6px">
+        <div style="width:${(n/mxC*100).toFixed(0)}%;height:6px;border-radius:2px;background:${catCols[c]||'var(--blue)'}"></div>
+      </div>
+      <div style="font-size:11px;font-weight:500;min-width:16px">${n}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('camp-table').innerHTML=`
+    <thead><tr><th>Year</th><th>Campaign</th><th>Theme</th><th>Categories</th><th>Status</th></tr></thead>
+    <tbody>${CAMPAIGNS.map(c=>`
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--text3)">${c.year}</td>
+        <td style="color:var(--text)">${c.name}</td>
+        <td>${c.theme}</td>
+        <td style="color:var(--teal)">${c.cats}</td>
+        <td><span class="spill ${c.year<2025?'sp-pub':'sp-review'}">${c.year<2025?'Archived':'Active'}</span></td>
+      </tr>`).join('')}
+    </tbody>
+  `;
+}
+
+function updateKPIs() {
+  const t=23;
+  ['gen','push','pub'].forEach((k,i)=>{
+    const v=[S.generated,S.pushed,S.published][i];
+    document.getElementById(`kpi-${k}`).textContent=v;
+    document.getElementById(`pb-${k}`).style.width=(v/t*100).toFixed(0)+'%';
+  });
+}
+
+// ═══════════════════════════════════════════════
+// ── SETTINGS
+// ═══════════════════════════════════════════════
+function openSettings() {
+  renderAdapterTabs();
+  renderAdapterConfig(S.settingsTab);
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('test-result').style.display='none';
+}
+function closeSettings(){ document.getElementById('drawer-backdrop').classList.remove('open'); }
+function closeSettingsOutside(e){ if(e.target===document.getElementById('drawer-backdrop')) closeSettings(); }
+
+function renderAdapterTabs() {
+  document.getElementById('adapter-tabs').innerHTML=Object.values(CMS_ADAPTERS).map(a=>`
+    <button class="atab ${S.settingsTab===a.id?'sel':''}" onclick="switchAdapterTab('${a.id}')">
+      <span class="atab-dot" style="background:${a.color}"></span>
+      ${a.label}
+    </button>
+  `).join('');
+}
+
+function switchAdapterTab(id) {
+  S.settingsTab=id;
+  renderAdapterTabs();
+  renderAdapterConfig(id);
+  document.getElementById('test-result').style.display='none';
+}
+
+function renderAdapterConfig(id) {
+  const a = CMS_ADAPTERS[id];
+  const panel = document.getElementById('adapter-config-panel');
+  panel.innerHTML=`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:${a.color}18;border:1px solid ${a.color}30;border-radius:var(--r)">
+      <div style="width:24px;height:24px;border-radius:4px;background:${a.color};display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'DM Mono',monospace;font-weight:500;color:#fff;flex-shrink:0">${a.abbr}</div>
+      <div>
+        <div style="font-size:12px;font-weight:500;color:${a.lightColor}">${a.label}</div>
+        <div style="font-size:10px;color:var(--text3)">${a.contentTypeLabel} · <a href="${a.docsUrl||'#'}" target="_blank" style="color:${a.lightColor};text-decoration:none">${a.docsUrl?'API Docs ↗':''}</a></div>
+      </div>
+      ${S.activeCMS===id?`<span class="spill sp-pub" style="margin-left:auto">Active</span>`:`<span class="spill" style="margin-left:auto;border-color:var(--border2);color:var(--text3)">Inactive</span>`}
+    </div>
+    ${a.configFields.map(f=>`
+      <div class="field-group">
+        <label>${f.label}</label>
+        <input type="${f.type||'text'}" placeholder="${f.placeholder}"
+          value="${a.cfg[f.key]||''}"
+          id="cfg-${id}-${f.key}"
+          oninput="updateCfg('${id}','${f.key}',this.value)">
+        ${f.hint?`<div class="field-hint">${f.hint}</div>`:''}
+      </div>
+    `).join('')}
+  `;
+}
+
+function updateCfg(id, key, val) { CMS_ADAPTERS[id].cfg[key]=val; }
+
+function saveConfig() {
+  // Config already live via updateCfg — just activate and close
+  setCMS(S.settingsTab);
+  closeSettings();
+  toast(`${CMS_ADAPTERS[S.settingsTab].label} activated`,'ok');
+}
+
+async function testConnection() {
+  const a = CMS_ADAPTERS[S.settingsTab];
+  // Sync config from inputs first
+  a.configFields.forEach(f=>{
+    const el=document.getElementById(`cfg-${a.id}-${f.key}`);
+    if(el) a.cfg[f.key]=el.value;
+  });
+  const res = document.getElementById('test-result');
+  res.style.display='block';
+  res.style.color='var(--text2)';
+  res.innerHTML='Testing connection…';
+  try {
+    const r = await a.testConnection();
+    res.style.color = r.ok?'#4ade80':'#fb7185';
+    res.innerHTML = (r.ok?'✓ ':'✗ ') + r.msg.replace(/\n/g,'<br>');
+  } catch(e) {
+    res.style.color='#fb7185';
+    res.innerHTML='✗ '+e.message;
+  }
+}
+
+// ═══════════════════════════════════════════════
+// ── API LOG UI
+// ═══════════════════════════════════════════════
+function renderAPILog() {
+  const wrap = document.getElementById('api-log-wrap');
+  const list = document.getElementById('api-log-list');
+  if (!wrap || !list) return;
+  if (API_LOG.length > 0) wrap.style.display = 'block';
+  list.innerHTML = API_LOG.map(r => `
+    <div class="api-log-row">
+      <span class="${r.ok?'api-log-ok':'api-log-err'}">${r.ok?'✓':'✗'}</span>
+      <span class="api-log-method">${r.method}</span>
+      <span class="api-log-url" title="${r.url}">${r.url}</span>
+      <span class="api-log-cms" style="color:${CMS_ADAPTERS[Object.keys(CMS_ADAPTERS).find(k=>CMS_ADAPTERS[k].label===r.cms)]?.color||'var(--text3)'}">${r.cms}</span>
+      <span class="api-log-status" style="color:${r.ok?'var(--green)':'var(--rose)'}">${r.status}</span>
+      <span class="api-log-ms">${r.ms}ms</span>
+    </div>
+  `).join('');
+}
+function clearAPILog() {
+  API_LOG.length = 0;
+  document.getElementById('api-log-wrap').style.display = 'none';
+  renderAPILog();
+}
+
+// ── BULK GENERATE + PUSH ────────────────────────────────────────────────────
+async function bulkGenPush() {
+  const a = adapter();
+  if (!a) { toast('Select and configure a CMS first', 'warn'); openSettings(); return; }
+  const btn = document.querySelector('[onclick="bulkGenPush()"]');
+  btn.textContent = 'Pushing…'; btn.disabled = true;
+  let pushed = 0, failed = 0;
+  for (const p of PRODUCTS) {
+    try {
+      const tpl = p.tag;
+      const banner = makeBannerText(p, tpl);
+      const sent = nlpSentiment(p.name + ' ' + p.tag);
+      const rel  = nlpRelevance(p.name + ' ' + p.cat);
+      const nlp  = {
+        topCat: rel.topCat, relevance: rel.relevance,
+        sentiment: sent, sentimentLabel: nlpSentimentLabel(sent),
+        hasCTA: hasCTA(banner), wordCount: wc(banner), template: tpl,
+      };
+      const payload = a.buildPayload(p, banner, nlp);
+      const res = await a.push(payload);
+      const existing = S.publishQueue.find(q => q.product.id === p.id && q.cmsId === a.id);
+      const item = {
+        product:p, banner, status:'draft',
+        contentId:res.id, cmsId:a.id, cmsLabel:a.label, cmsColor:a.color,
+        url:res.url, nlp, pushedAt:new Date().toISOString(),
+      };
+      if (!existing) { S.publishQueue.push(item); S.pushed++; S.generated++; }
+      else Object.assign(existing, item);
+      pushed++;
+    } catch(e) { failed++; }
+  }
+  btn.textContent = 'Bulk Push All'; btn.disabled = false;
+  updateKPIs(); renderQueueBadge();
+  toast(`Bulk push complete: ${pushed} pushed${failed?`, ${failed} failed`:''}`, pushed > 0 ? 'ok' : 'err');
+}
+
+// ═══════════════════════════════════════════════
+// ── NAV
+// ═══════════════════════════════════════════════
+function nav(id, btn) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('on');
+  btn.classList.add('active');
+  if(id==='dashboard') renderDashboard();
+  if(id==='publish'){ renderPQ(); }
+}
+
+// ═══════════════════════════════════════════════
+// ── TOAST
+// ═══════════════════════════════════════════════
+function toast(msg,type='info'){
+  const w=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  const ic={ok:'✓',info:'ℹ',warn:'⚠',err:'✗'}[type]||'';
+  el.innerHTML=`<span style="opacity:.7">${ic}</span>${msg}`;
+  w.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// ═══════════════════════════════════════════════
+// ── INIT
+// ═══════════════════════════════════════════════
+renderSegPills();
+renderList();
+renderCMSPills();
+updateConnBadge();
+updateCMSButton();
+updateCMSSchemaHeader();
+selectProduct(1);
+</script>
+</body>
+</html>

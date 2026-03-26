@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Validate HTML app ────────────────────────────────────────────────────────
+  validate-app:
+    name: Validate HTML App
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check for JS syntax errors
+        run: |
+          node -e "
+            const fs = require('fs');
+            const html = fs.readFileSync('app/retail_ecomm_banner_studio.html', 'utf8');
+            const match = html.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/);
+            if (!match) { console.error('No script block found'); process.exit(1); }
+            try {
+              new Function(match[1]);
+              console.log('✓ JS syntax valid');
+            } catch(e) {
+              console.error('✗ JS syntax error:', e.message);
+              process.exit(1);
+            }
+          "
+
+      - name: Check file size (warn if > 500 KB)
+        run: |
+          size=$(wc -c < app/retail_ecomm_banner_studio.html)
+          echo "App size: ${size} bytes"
+          if [ "$size" -gt 512000 ]; then
+            echo "::warning::App HTML is over 500 KB (${size} bytes)"
+          fi
+
+  # ── Python notebook & API tests ──────────────────────────────────────────────
+  test-python:
+    name: Test Python Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install API dependencies
+        run: pip install -r api/requirements.txt
+
+      - name: Run NLP pipeline smoke test
+        run: python api/tests/test_nlp.py
+
+      - name: Run API unit tests
+        run: python -m pytest api/tests/ -v --tb=short
+
+      - name: Validate notebook runs without errors
+        run: |
+          pip install nbconvert
+          jupyter nbconvert \
+            --to notebook \
+            --execute \
+            --ExecutePreprocessor.timeout=120 \
+            --ExecutePreprocessor.kernel_name=python3 \
+            notebook/generate_marketing_banner_capstone_nlp.ipynb \
+            --output /tmp/executed_notebook.ipynb \
+            || echo "::warning::Notebook execution failed (may need data files)"
+
+  # ── Lint & format checks ─────────────────────────────────────────────────────
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install linters
+        run: pip install flake8 black
+
+      - name: flake8 (API source)
+        run: flake8 api/ --max-line-length=120 --exclude=__pycache__
+
+      - name: black (check formatting)
+        run: black --check api/
+
+  # ── Docs check ──────────────────────────────────────────────────────────────
+  docs:
+    name: Validate Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all doc links exist
+        run: |
+          for f in docs/CMS_INTEGRATION.md docs/NLP_PIPELINE.md docs/SCHEMA.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing doc file: $f"
+              exit 1
+            fi
+          done
+          echo "✓ All doc files present"

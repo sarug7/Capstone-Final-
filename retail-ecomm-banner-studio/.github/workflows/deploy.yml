@@ -1,0 +1,111 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+
+jobs:
+  # ── Deploy app to GitHub Pages ───────────────────────────────────────────────
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp app/retail_ecomm_banner_studio.html _site/index.html
+          # Create a minimal redirect index if needed
+          echo "Site ready at _site/index.html"
+          ls -lh _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ── Deploy FastAPI to Railway / Render (optional) ────────────────────────────
+  deploy-api:
+    name: Deploy API
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r api/requirements.txt
+
+      - name: Build Docker image
+        run: |
+          docker build -t retail-banner-api:${{ github.ref_name }} ./api
+          echo "✓ Docker image built: retail-banner-api:${{ github.ref_name }}"
+
+      - name: Tag as latest
+        run: docker tag retail-banner-api:${{ github.ref_name }} retail-banner-api:latest
+
+      # Uncomment and configure for your hosting provider:
+      # - name: Push to Docker Hub
+      #   run: |
+      #     echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+      #     docker push retail-banner-api:${{ github.ref_name }}
+      #     docker push retail-banner-api:latest
+
+  # ── Create GitHub Release ────────────────────────────────────────────────────
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package release zip
+        run: |
+          zip -r retail-ecomm-banner-studio-${{ github.ref_name }}.zip . \
+            --exclude "*.git*" --exclude "*.github*" --exclude "_site/*"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: retail-ecomm-banner-studio-${{ github.ref_name }}.zip
+          generate_release_notes: true
+          body: |
+            ## Retail eComm Banner Generator Studio ${{ github.ref_name }}
+
+            ### Installation
+            ```bash
+            # Run the app — no installation needed
+            open app/retail_ecomm_banner_studio.html
+
+            # Run the API
+            cd api && pip install -r requirements.txt && uvicorn main:app --reload
+            ```
+
+            ### What's included
+            - `app/` — Single-file banner studio (HTML/CSS/JS)
+            - `api/` — FastAPI microservice for banner generation
+            - `notebook/` — CRISP-DM ML pipeline notebook
+            - `data/` — Product engagement dataset (2,000 records)
+            - `docs/` — CMS integration guide, NLP methodology, schema reference
